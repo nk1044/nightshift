@@ -1,0 +1,10 @@
+{
+  "$comment": "How the Fixer checks a change before committing. The package is the nearest folder with a package.json above the changed file. With no override, the first command that exists is used, in this order: 'test' script (unless it is the npm default 'no test specified'), 'npx tsc --noEmit' (if tsconfig.json exists), 'build' script, 'lint' script. If none exists, 'node --check <file>' runs on each changed .js/.mjs/.cjs file. Dockerfile-only changes get no command, and SonarQube's re-analysis is their check. Overrides below were checked against nk1044/Vercel_Clone on 2026-12-17: api-server, builder-server, deployment-server and test have only 'start' scripts, so they use the node --check fallback.",
+  "install": "npm ci --ignore-scripts --no-audit --no-fund",
+  "installFallback": "npm install --ignore-scripts --no-audit --no-fund",
+  "timeoutSeconds": 600,
+  "overrides": {
+    "frontend": ["npm run lint", "npm run build"],
+    "application": ["npx tsc --noEmit"]
+  }
+}

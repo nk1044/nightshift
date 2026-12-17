@@ -1,55 +1,50 @@
 # Prompts for Tirion
 
-Run `tirion` in this folder and paste **Prompt 1**. Review the plan it shows you, and paste it into Claude Code for a second opinion if you like. Then let it build. Later prompts are for the following sessions.
+**How to run:** use `scripts/tstep.sh "<prompt>"`, which resumes automatically when the connection drops, or start `tirion` and paste the prompt. Use one prompt per session. After each step, Tirion updates `docs/PROGRESS.md`.
+
+Rules for every prompt: never run `tirion` inside a Tirion session (write the command into `scripts/` and ask me to run it), keep chat replies short, and put long output in files.
 
 ---
 
-## Prompt 1: plan and scaffold
+## Step A: MVP core (pure logic and adapters)
+```
+Read AGENTS.md, then hackathon-docs/09-project-plan.md (section 0 "MVP scope" comes first; the
+rest is "later"), hackathon-docs/08-agent-build-rules.md, docs/PLAN.md and docs/PROGRESS.md if it exists.
+Support files are already prepared: config/rule-tiers.json, config/verify.json, config/local-gate.json, prompts/fixer-task.md,
+templates/morning-report.md, test/fixtures/sonar/*.json (real API responses). Use them as they are.
 
-Read AGENTS.md, then everything in hackathon-docs/. The most important files are 09-project-plan.md, which describes what we are building, and 08-agent-build-rules.md, which lists the hard rules. Follow both exactly.
+Build the MVP core in TypeScript (Node 22 type stripping, node --test):
+1. src/config.ts: load and validate .env and config/*.json.
+2. src/domain/: the state machine (queued→fixing→committed→pushed→pr_open→gate_pending→passed|failed|skipped),
+   the Scout filter and ordering (tiers, skip paths, existing night-crew PRs, cap), and the gate decision (auto→ready,
+   careful→careful-review only; the gate is LOCAL per config/local-gate.json, not SonarQube PR analysis). Keep these pure.
+3. src/adapters/: sonar.ts (fetch), github.ts (gh CLI), git.ts, tirion.ts (spawn, with retry on
+   "Claude Code stopped before it answered" and exit 75), verify.ts (uses config/verify.json), local-gate.ts (ESLint before/after per config/local-gate.json). Inject exec and fetch.
+4. Unit tests for all of the above, using test/fixtures/sonar. Add npm scripts lint and test.
+No Omega workflow wiring yet. That's step B. Update docs/PROGRESS.md at the end.
+```
 
-We're building **Night Crew**, an Omega agent team that fixes SonarQube tech debt overnight on the repo in TARGET_REPO. It has four roles: Scout, Fixer, Gatekeeper and Reporter. The Fixer calls you, Tirion, headless for every code change. Nothing is marked ready unless the SonarQube quality gate passes on the PR.
+## Step B: Omega workflow, run loop, logs
+```
+Read docs/PROGRESS.md. Wire the MVP into one Omega workflow (recipe 39 style, @future-agi/omega-core):
+scout → per issue [fix → verify → commit → push → open PR (normal, not draft) → gate] → report.
+Use a per-issue ledger in .omega/runs/<runId>/ledger.json, saved after every transition. Each side effect
+checks first whether it's already done. Resume an unfinished run on start and log "RESUMED … from step n/m".
+Logs go to runs/<ISO>/run.log and events.jsonl, with a heartbeat every 10 minutes, and watch mode until RUN_UNTIL.
+Render the morning report from templates/morning-report.md. Add the npm script night:run.
+Don't run it yet. Write scripts/try-one.sh (MAX_FIXES_PER_NIGHT=1) for me to run. Update docs/PROGRESS.md.
+```
 
-Constraints:
-- Use Node.js 22 and TypeScript. Install only `@future-agi/omega-core`, `@future-agi/omega-sdk`, and `@future-agi/omega-memory`. **Never install anything from the `@omega` scope.**
-- Omega's docs and examples are cloned locally at `reference/omega/`. Read them there, not on the web. Before designing anything, read:
-  - `reference/omega/docs/public-docs/get-started/coding-agents.md`
-  - these cookbook recipes in `reference/omega/examples/cookbook/`:
-    - `39-crash-safe-workflow`
-    - `41-nightly-scheduled-agent`
-    - `46-planner-solver-verifier-team`
-    - `52-supervise-cli-subagents`
-  - these docs in `reference/omega/docs/public-docs/how-to/workflows/`:
-    - `resume-after-a-crash.md`
-    - `make-side-effects-idempotent.md`
-    - `schedule-a-nightly-agent.md`
-- The recipes import from `@omega/core`, which is a name used only inside Omega's own repo. In our code always use `@future-agi/omega-core`, and don't import the cookbook's `_shared` helpers. Section 3b of the plan has the other findings.
-- We have **no LLM API key**. Our only model access is through Tirion, which runs on a Claude plan. As section 3b explains, Scout, Gatekeeper and Reporter are plain workflow steps, and the Fixer runs Tirion as a CLI worker in the style of recipe 52. Tirion must be the only model the system uses.
-- Durable state goes through Omega, with every step idempotent as described in plan section 4. On restart, log `RESUMED … from step n/m`, and never redo finished issues.
-- Logs go to `runs/<ISO-timestamp>/`: `run.log`, `events.jsonl`, and `morning-report.md`. Write a heartbeat every 10 minutes.
-- Read all configuration from `.env`. Update `.env.example` with the new keys from plan section 8. Never commit secrets.
-- Add `npm` scripts: `night:run` (one run), `night:schedule` (nightly), `lint`, `test`. Add unit tests for the Scout filter, the state machine and resume logic, and the Gatekeeper decision.
-- Keep the SonarQube quality gate on this repo green.
+## Step C: pull-the-plug test
+```
+Read docs/PROGRESS.md. Write scripts/pull-the-plug.sh. It starts night:run, kills it with kill -9 during
+each state (fixing, committed, pushed, pr_open, gate_pending), and restarts it. Then it checks from
+events.jsonl that no issue was fixed twice and no PR was duplicated. Fix anything that fails. I'll run
+the script myself. Update docs/PROGRESS.md.
+```
 
-First, show me a plan that covers:
-1. how Omega maps to the four roles
-2. the state machine and where it is persisted
-3. the exact `tirion --prompt` command the Fixer will run
-4. which Omega APIs you'll use, with the doc or recipe each one comes from
-5. the file layout
-
-Wait for my approval before writing any code.
-
----
-
-## Prompt 2: build the first working version (after the plan is approved)
-Build the plan you proposed. Get one issue working end to end against TARGET_REPO, from Scout through Fixer and Gatekeeper to Reporter, with MAX_FIXES_PER_NIGHT=1. Run it and show me the run log.
-
-## Prompt 3: pull-the-plug hardening
-Add a test script that starts a run and kills it with `kill -9` during each state (fixing, committed, pushed, pr_open, gate_pending), then restarts it. Prove from the logs that no issue is fixed twice and no PR is duplicated. Fix anything that fails.
-
-## Prompt 4: morning report
-Improve `morning-report.md` so that it is clear, honest about failures, and useful. Include counts, each PR with its gate status and link, crash and resume events, the quota used, and a "Needs you" list. Optionally post it to MORNING_REPORT_WEBHOOK_URL, formatted for Discord.
-
-## Prompt 5: README
-Fill in every TODO in README.md using the real architecture, setup steps, run commands and pull-the-plug instructions. Add a Mermaid diagram of the agents.
+## Step D: README
+```
+Fill in every TODO in README.md with the real architecture (include a Mermaid diagram), setup, run commands,
+and pull-the-plug instructions. Keep the "AI tools used" section accurate.
+```

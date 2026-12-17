@@ -1,0 +1,36 @@
+{
+  "$comment": "Risk tiers for SonarQube rules. Built from the real issues on nk1044_Vercel_Clone on 2026-12-17. Rules not listed here are report-only. 'auto' gets the night-crew:ready label when the gate passes. 'careful' gets night-crew:careful-review only, never ready.",
+  "auto": {
+    "javascript:S6853": "Label elements should have a text label and an associated control",
+    "typescript:S6848": "Non-interactive DOM elements should not have an interactive handler",
+    "javascript:S5689": "Web application technologies should not disclose version information (Express: app.disable('x-powered-by'))",
+    "docker:S6500": "Recommended packages should not be automatically installed (--no-install-recommends)"
+  },
+  "careful": {
+    "javascript:S9383": "Promises should not be left unhandled",
+    "typescript:S9383": "Promises should not be left unhandled",
+    "javascript:S8786": "Regular expressions should not cause non-linear backtracking",
+    "docker:S6471": "Docker containers should not run as a privileged user",
+    "docker:S6505": "Unrestricted package manager scripts should not run during installation",
+    "docker:S6470": "Dockerfiles should not copy the build context recursively",
+    "docker:S8543": "JavaScript dependencies should be locked to verified versions"
+  },
+  "reportOnly": {
+    "$comment": "Never auto-fixed. Listed under 'Needs you' in the morning report.",
+    "patterns": ["jssecurity:*"],
+    "rules": {
+      "javascript:S2189": "Loops should not be infinite (may be an intentional server loop)",
+      "docker:S8482": "Avoid executing downloaded artifacts without verification",
+      "javascript:S5332": "Clear-text protocols should not be used (may be localhost)"
+    }
+  },
+  "skipPathPatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/*.min.js",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/__tests__/**"
+  ]
+}

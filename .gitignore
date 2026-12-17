@@ -52,3 +52,6 @@ Thumbs.db
 
 # --- Local reference copies (read-only docs for Tirion; not part of the project) ---
 reference/
+
+# --- Local tool binaries (downloaded, not committed) ---
+tools/

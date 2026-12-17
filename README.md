@@ -38,7 +38,7 @@ _TODO: where and how the summary is delivered._
 ## AI tools used
 - **Tirion** (main coding agent)
 - **Omega** (agent runtime)
-- Claude Code: used for project setup (hackathon notes in `hackathon-docs/`, `.gitignore`, `.env.example`, `LICENSE`, and this README skeleton), idea selection and the design plan (`hackathon-docs/09-project-plan.md`), and code review. All project code is written by Tirion.
+- Claude Code: project setup and hackathon notes (`hackathon-docs/`), idea selection and the design plan, support files (`config/*.json`, `prompts/fixer-task.md`, `templates/morning-report.md`, `test/fixtures/sonar/` captured from the real SonarQube API, and `scripts/tstep.sh`), and code review. All agent code (`src/`) and its tests are written by Tirion.
 
 ## License
 MIT. See [LICENSE](LICENSE).

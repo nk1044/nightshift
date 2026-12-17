@@ -1,0 +1,30 @@
+{
+  "$comment": "Local pre-merge gate. SonarQube Cloud's Free plan didn't analyze PRs on nk1044_Vercel_Clone: smoke-test PR #2 went unanalyzed for more than 20 minutes, draft and ready alike. So the Gatekeeper checks each fix locally with ESLint plus SonarSource's official eslint-plugin-sonarjs and eslint-plugin-jsx-a11y (the rule set SonarQube uses for S6853/S6848). This was verified on 2026-12-17 against the cloud results for Login.jsx (S6853 at lines 78 and 94, S8786 at line 26) and api-server/app.js (S5689 at line 9), with exact line matches. Rules mapped to [] have no local equivalent. For those, the gate is the Fixer's verify step, and SonarQube Cloud confirms after the human merges to main; the next night's Scout reports whether the issue is gone.",
+  "devDependencies": {
+    "eslint": "^9",
+    "eslint-plugin-sonarjs": "^4",
+    "eslint-plugin-jsx-a11y": "^6"
+  },
+  "pass": "The targeted issue's rule no longer fires on the changed file, AND no mapped rule fires more often on the changed files than before the fix (compare before and after on the same files).",
+  "ruleMap": {
+    "javascript:S6853": ["jsx-a11y/label-has-associated-control"],
+    "typescript:S6848": ["jsx-a11y/no-static-element-interactions", "jsx-a11y/no-noninteractive-element-interactions", "jsx-a11y/click-events-have-key-events"],
+    "javascript:S5689": ["sonarjs/x-powered-by"],
+    "javascript:S8786": ["sonarjs/super-linear-regex"],
+    "javascript:S5332": ["sonarjs/no-clear-text-protocols"],
+    "javascript:S9383": [],
+    "typescript:S9383": [],
+    "docker:S6500": [],
+    "docker:S6471": [],
+    "docker:S6505": [],
+    "docker:S6470": [],
+    "docker:S8543": []
+  },
+  "regressionRules": "All rules listed in ruleMap, plus every sonarjs/* rule in eslint-plugin-sonarjs's 'recommended' config. These count toward the 'no new issues' check.",
+  "eslintFlags": "--no-config-lookup -c <night-crew>/config/eslint.gate.mjs --format json",
+  "notes": [
+    "Run ESLint from the night-crew repo against files in the workspace clone, using our own config rather than the target's.",
+    "Before/after: run on the original file content (git show HEAD:<file>) and on the fixed file, then compare counts per rule.",
+    "Language options: ecmaVersion latest, sourceType module, JSX on. For .ts/.tsx, use the typescript-eslint parser if needed (add it as a devDependency)."
+  ]
+}

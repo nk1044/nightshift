@@ -1,0 +1,3490 @@
+{
+  "total": 62,
+  "p": 1,
+  "ps": 100,
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 100,
+    "total": 62
+  },
+  "effortTotal": 945,
+  "debtTotal": 945,
+  "issues": [
+    {
+      "key": "AaKDovJ-2DfCrjTJ5-02",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:test/index.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 11,
+      "hash": "d944dad92c61d1c74a7faee0ec681290",
+      "textRange": {
+        "startLine": 11,
+        "endLine": 14,
+        "startOffset": 0,
+        "endOffset": 4
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2025-07-24T11:06:06+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJr2DfCrjTJ5-0I",
+      "rule": "typescript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:application/src/lib/controllers/project.controller.ts",
+      "project": "nk1044_Vercel_Clone",
+      "line": 84,
+      "hash": "efad7b367347acde9b6f93867023d3f5",
+      "textRange": {
+        "startLine": 84,
+        "endLine": 84,
+        "startOffset": 8,
+        "endOffset": 29
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2025-07-23T11:02:03+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJr2DfCrjTJ5-0J",
+      "rule": "typescript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:application/src/lib/controllers/project.controller.ts",
+      "project": "nk1044_Vercel_Clone",
+      "line": 85,
+      "hash": "782e6b8cd8cd99c395d454cfce6ccc2a",
+      "textRange": {
+        "startLine": 85,
+        "endLine": 85,
+        "startOffset": 8,
+        "endOffset": 26
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2025-07-23T11:02:03+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJn2DfCrjTJ5-0E",
+      "rule": "typescript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:application/src/pages/projects/[name].tsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 140,
+      "hash": "97445330a823711a61a7d0c2a6760d2b",
+      "textRange": {
+        "startLine": 140,
+        "endLine": 140,
+        "startOffset": 24,
+        "endOffset": 36
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2025-07-23T11:02:03+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJn2DfCrjTJ5-0F",
+      "rule": "typescript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:application/src/pages/projects/[name].tsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 151,
+      "hash": "7bd56ea232349f74699008c50718bcd3",
+      "textRange": {
+        "startLine": 151,
+        "endLine": 151,
+        "startOffset": 8,
+        "endOffset": 27
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2025-07-23T08:39:56+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJl2DfCrjTJ5-0D",
+      "rule": "typescript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:application/src/pages/projects/index.tsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 54,
+      "hash": "fb000dc01f49bacc716e9ac0dc407a70",
+      "textRange": {
+        "startLine": 54,
+        "endLine": 54,
+        "startOffset": 8,
+        "endOffset": 24
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2025-07-23T07:04:17+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovIM2DfCrjTJ5-0B",
+      "rule": "typescript:S6848",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:application/src/components/Navbar.tsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 20,
+      "hash": "9754de74f05722242cdb812478c6a050",
+      "textRange": {
+        "startLine": 20,
+        "endLine": 21,
+        "startOffset": 16,
+        "endOffset": 49
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2025-07-22T20:29:16+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJp2DfCrjTJ5-0H",
+      "rule": "typescript:S6848",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:application/src/pages/auth/index.tsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 15,
+      "hash": "4ace1e87fda2d121bec373c25469e5c8",
+      "textRange": {
+        "startLine": 15,
+        "endLine": 16,
+        "startOffset": 6,
+        "endOffset": 44
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2025-07-22T20:29:16+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJo2DfCrjTJ5-0G",
+      "rule": "typescript:S6848",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:application/src/pages/docs/index.tsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 11,
+      "hash": "d90c26198ff23a5c54f81269ceed5c01",
+      "textRange": {
+        "startLine": 11,
+        "endLine": 14,
+        "startOffset": 8,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2025-07-22T20:29:16+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovIM2DfCrjTJ5-0C",
+      "rule": "typescript:S6848",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:application/src/components/Navbar.tsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 29,
+      "hash": "8a6c065819987cf2b44de8c2f5493486",
+      "textRange": {
+        "startLine": 29,
+        "endLine": 33,
+        "startOffset": 24,
+        "endOffset": 25
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2025-07-22T19:19:42+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJz2DfCrjTJ5-0n",
+      "rule": "javascript:S6853",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/Login.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 78,
+      "hash": "0e3439f58260bb18d216029e5cca7ca3",
+      "textRange": {
+        "startLine": 78,
+        "endLine": 78,
+        "startOffset": 15,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "A form label must be associated with a control.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2025-03-22T13:01:24+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJz2DfCrjTJ5-0o",
+      "rule": "javascript:S6853",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/Login.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 94,
+      "hash": "9a93db544146a89a4fbd65bb52b054b8",
+      "textRange": {
+        "startLine": 94,
+        "endLine": 94,
+        "startOffset": 15,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "A form label must be associated with a control.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2025-03-22T13:01:24+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJw2DfCrjTJ5-0c",
+      "rule": "javascript:S6853",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/Register.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 74,
+      "hash": "8196fddcb2a44303e6c845db0eb66c5e",
+      "textRange": {
+        "startLine": 74,
+        "endLine": 74,
+        "startOffset": 15,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "A form label must be associated with a control.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2025-03-22T13:01:24+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJw2DfCrjTJ5-0d",
+      "rule": "javascript:S6853",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/Register.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 90,
+      "hash": "0e3439f58260bb18d216029e5cca7ca3",
+      "textRange": {
+        "startLine": 90,
+        "endLine": 90,
+        "startOffset": 15,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "A form label must be associated with a control.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2025-03-22T13:01:24+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJw2DfCrjTJ5-0e",
+      "rule": "javascript:S6853",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/Register.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 106,
+      "hash": "9a93db544146a89a4fbd65bb52b054b8",
+      "textRange": {
+        "startLine": 106,
+        "endLine": 106,
+        "startOffset": 15,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "A form label must be associated with a control.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2025-03-22T13:01:24+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ32DfCrjTJ5-0r",
+      "rule": "javascript:S6853",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/utils/Form01/Form01.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 38,
+      "hash": "8196fddcb2a44303e6c845db0eb66c5e",
+      "textRange": {
+        "startLine": 38,
+        "endLine": 38,
+        "startOffset": 15,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "A form label must be associated with a control.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2025-03-22T13:01:24+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ32DfCrjTJ5-0s",
+      "rule": "javascript:S6853",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/utils/Form01/Form01.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 56,
+      "hash": "0e3439f58260bb18d216029e5cca7ca3",
+      "textRange": {
+        "startLine": 56,
+        "endLine": 56,
+        "startOffset": 15,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "A form label must be associated with a control.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2025-03-22T13:01:24+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ32DfCrjTJ5-0t",
+      "rule": "javascript:S6853",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/utils/Form01/Form01.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 74,
+      "hash": "9a93db544146a89a4fbd65bb52b054b8",
+      "textRange": {
+        "startLine": 74,
+        "endLine": 74,
+        "startOffset": 15,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "A form label must be associated with a control.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2025-03-22T13:01:24+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJy2DfCrjTJ5-0j",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/Home.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 21,
+      "hash": "e47a6bd67bbeacac16dfa448ab01808f",
+      "textRange": {
+        "startLine": 21,
+        "endLine": 21,
+        "startOffset": 10,
+        "endOffset": 30
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-27T11:50:06+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJy2DfCrjTJ5-0k",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/Home.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 22,
+      "hash": "e445ece59a0d00d03beaccac7244da12",
+      "textRange": {
+        "startLine": 22,
+        "endLine": 22,
+        "startOffset": 10,
+        "endOffset": 28
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-27T11:50:06+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJy2DfCrjTJ5-0l",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/Home.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 31,
+      "hash": "b3e3a5308b377359ead3aca313e476fe",
+      "textRange": {
+        "startLine": 31,
+        "endLine": 31,
+        "startOffset": 4,
+        "endOffset": 19
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-27T11:50:06+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJz2DfCrjTJ5-0m",
+      "rule": "javascript:S8786",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/Login.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 26,
+      "hash": "8fb23932001f7c85a86a4d443b221ee6",
+      "textRange": {
+        "startLine": 26,
+        "endLine": 26,
+        "startOffset": 9,
+        "endOffset": 37
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "debt": "20min",
+      "author": "author@example.com",
+      "tags": [
+        "performance",
+        "regex"
+      ],
+      "creationDate": "2024-12-27T11:50:06+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "EFFICIENT",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJw2DfCrjTJ5-0b",
+      "rule": "javascript:S8786",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/Register.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 32,
+      "hash": "c4c2519b3dd2885d7a1f3964f7bd6527",
+      "textRange": {
+        "startLine": 32,
+        "endLine": 32,
+        "startOffset": 11,
+        "endOffset": 39
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "debt": "20min",
+      "author": "author@example.com",
+      "tags": [
+        "performance",
+        "regex"
+      ],
+      "creationDate": "2024-12-27T11:50:06+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "EFFICIENT",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ12DfCrjTJ5-0p",
+      "rule": "javascript:S5332",
+      "severity": "MINOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Server/Server.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 5,
+      "hash": "8c8b9569fd87cafcc97759c678930b2e",
+      "textRange": {
+        "startLine": 5,
+        "endLine": 5,
+        "startOffset": 22,
+        "endOffset": 31
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "cryptography",
+        "cwe",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-27T11:50:06+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJx2DfCrjTJ5-0h",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/NewProjectPage.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 61,
+      "hash": "e445ece59a0d00d03beaccac7244da12",
+      "textRange": {
+        "startLine": 61,
+        "endLine": 61,
+        "startOffset": 6,
+        "endOffset": 24
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-24T11:54:32+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ92DfCrjTJ5-0z",
+      "rule": "docker:S6471",
+      "severity": "MINOR",
+      "component": "nk1044_Vercel_Clone:api-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 1,
+      "hash": "90ac34d158d0cfcc6fc7c9dba299583c",
+      "textRange": {
+        "startLine": 1,
+        "endLine": 1,
+        "startOffset": 0,
+        "endOffset": 14
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The \"node\" image runs with \"root\" as the default user. Make sure it is safe here.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe",
+        "dockerfile",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ92DfCrjTJ5-00",
+      "rule": "docker:S8543",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:api-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 7,
+      "hash": "67e3d12ef1313bc2af677065f4d602e1",
+      "textRange": {
+        "startLine": 7,
+        "endLine": 7,
+        "startOffset": 4,
+        "endOffset": 15
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Using dependencies without locking resolved versions is security-sensitive.",
+      "effort": "1h",
+      "debt": "1h",
+      "author": "author@example.com",
+      "tags": [],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ92DfCrjTJ5-01",
+      "rule": "docker:S6505",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:api-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 7,
+      "hash": "67e3d12ef1313bc2af677065f4d602e1",
+      "textRange": {
+        "startLine": 7,
+        "endLine": 7,
+        "startOffset": 4,
+        "endOffset": 15
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ92DfCrjTJ5-0y",
+      "rule": "docker:S6470",
+      "severity": "CRITICAL",
+      "component": "nk1044_Vercel_Clone:api-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 8,
+      "hash": "6bd9c2fc537098d13fabc28b28ea6c35",
+      "textRange": {
+        "startLine": 8,
+        "endLine": 8,
+        "startOffset": 5,
+        "endOffset": 6
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Copying recursively might inadvertently add sensitive data to the container. Make sure it is safe here.",
+      "effort": "20min",
+      "debt": "20min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe",
+        "dockerfile",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ82DfCrjTJ5-0x",
+      "rule": "javascript:S5689",
+      "severity": "MINOR",
+      "component": "nk1044_Vercel_Clone:api-server/app.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 9,
+      "hash": "4af77bcf43147b78489dd9c4043bfe01",
+      "textRange": {
+        "startLine": 9,
+        "endLine": 9,
+        "startOffset": 6,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "This framework implicitly discloses version information by default. Make sure it is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe",
+        "express.js",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ52DfCrjTJ5-0u",
+      "rule": "jssecurity:S5145",
+      "severity": "MINOR",
+      "component": "nk1044_Vercel_Clone:api-server/controller/Project.controller.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 62,
+      "hash": "879617cd0c1ac124a3e3149b32a67bea",
+      "textRange": {
+        "startLine": 62,
+        "endLine": 62,
+        "startOffset": 12,
+        "endOffset": 15
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/Project.controller.js",
+              "textRange": {
+                "startLine": 62,
+                "endLine": 62,
+                "startOffset": 12,
+                "endOffset": 15
+              },
+              "msg": "Sink: this invocation is not safe; a malicious value can be used as argument"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/Project.controller.js",
+              "textRange": {
+                "startLine": 62,
+                "endLine": 62,
+                "startOffset": 58,
+                "endOffset": 67
+              },
+              "msg": "A malicious value was previously assigned to field \u2018ProjectId\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/Project.controller.js",
+              "textRange": {
+                "startLine": 61,
+                "endLine": 61,
+                "startOffset": 10,
+                "endOffset": 19
+              },
+              "msg": "A malicious value can be assigned to field \u2018ProjectId\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/Project.controller.js",
+              "textRange": {
+                "startLine": 61,
+                "endLine": 61,
+                "startOffset": 33,
+                "endOffset": 42
+              },
+              "msg": "Source: a user can craft an HTTP request with malicious content"
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Log Injection via unsanitized user input",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ72DfCrjTJ5-0v",
+      "rule": "jssecurity:S5147",
+      "severity": "BLOCKER",
+      "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 39,
+      "hash": "199caecc4d4aab0b36bc486dab3f9d5d",
+      "textRange": {
+        "startLine": 39,
+        "endLine": 39,
+        "startOffset": 34,
+        "endOffset": 41
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+              "textRange": {
+                "startLine": 39,
+                "endLine": 39,
+                "startOffset": 34,
+                "endOffset": 41
+              },
+              "msg": "Sink: this invocation is not safe; a malicious value can be used as argument"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+              "textRange": {
+                "startLine": 39,
+                "endLine": 39,
+                "startOffset": 43,
+                "endOffset": 48
+              },
+              "msg": "A malicious value can be assigned to field \u2018email\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+              "textRange": {
+                "startLine": 39,
+                "endLine": 39,
+                "startOffset": 43,
+                "endOffset": 48
+              },
+              "msg": "A malicious value was previously assigned to field \u2018email\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+              "textRange": {
+                "startLine": 33,
+                "endLine": 33,
+                "startOffset": 21,
+                "endOffset": 26
+              },
+              "msg": "A malicious value can be assigned to field \u2018email\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+              "textRange": {
+                "startLine": 33,
+                "endLine": 33,
+                "startOffset": 21,
+                "endOffset": 26
+              },
+              "msg": "Source: a user can craft an HTTP request with malicious content"
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+              "textRange": {
+                "startLine": 39,
+                "endLine": 39,
+                "startOffset": 34,
+                "endOffset": 41
+              },
+              "msg": "Sink: this invocation is not safe; a malicious value can be used as argument"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+              "textRange": {
+                "startLine": 39,
+                "endLine": 39,
+                "startOffset": 34,
+                "endOffset": 41
+              },
+              "msg": "Source: a user can craft an HTTP request with malicious content"
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "NoSQL Injection via unsanitized user input",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ82DfCrjTJ5-0w",
+      "rule": "jssecurity:S5147",
+      "severity": "BLOCKER",
+      "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 76,
+      "hash": "a1e9edb55b948c4b90f7e85acbdf1262",
+      "textRange": {
+        "startLine": 76,
+        "endLine": 76,
+        "startOffset": 28,
+        "endOffset": 35
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+              "textRange": {
+                "startLine": 76,
+                "endLine": 76,
+                "startOffset": 28,
+                "endOffset": 35
+              },
+              "msg": "Sink: this invocation is not safe; a malicious value can be used as argument"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+              "textRange": {
+                "startLine": 76,
+                "endLine": 76,
+                "startOffset": 28,
+                "endOffset": 35
+              },
+              "msg": "Source: a user can craft an HTTP request with malicious content"
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+              "textRange": {
+                "startLine": 76,
+                "endLine": 76,
+                "startOffset": 28,
+                "endOffset": 35
+              },
+              "msg": "Sink: this invocation is not safe; a malicious value can be used as argument"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+              "textRange": {
+                "startLine": 76,
+                "endLine": 76,
+                "startOffset": 37,
+                "endOffset": 42
+              },
+              "msg": "A malicious value can be assigned to field \u2018email\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+              "textRange": {
+                "startLine": 76,
+                "endLine": 76,
+                "startOffset": 37,
+                "endOffset": 42
+              },
+              "msg": "A malicious value was previously assigned to field \u2018email\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+              "textRange": {
+                "startLine": 70,
+                "endLine": 70,
+                "startOffset": 11,
+                "endOffset": 16
+              },
+              "msg": "A malicious value can be assigned to field \u2018email\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+              "textRange": {
+                "startLine": 70,
+                "endLine": 70,
+                "startOffset": 11,
+                "endOffset": 16
+              },
+              "msg": "Source: a user can craft an HTTP request with malicious content"
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "NoSQL Injection via unsanitized user input",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJu2DfCrjTJ5-0S",
+      "rule": "docker:S6471",
+      "severity": "MINOR",
+      "component": "nk1044_Vercel_Clone:builder-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 1,
+      "hash": "7e15015827e7236305750a5b7771ceed",
+      "textRange": {
+        "startLine": 1,
+        "endLine": 1,
+        "startOffset": 0,
+        "endOffset": 17
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The \"ubuntu\" image runs with \"root\" as the default user. Make sure it is safe here.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe",
+        "dockerfile",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJu2DfCrjTJ5-0T",
+      "rule": "docker:S6500",
+      "severity": "MINOR",
+      "component": "nk1044_Vercel_Clone:builder-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 5,
+      "hash": "c45c64b7c1065aea113a1a298e9116a8",
+      "textRange": {
+        "startLine": 5,
+        "endLine": 5,
+        "startOffset": 4,
+        "endOffset": 19
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure automatically installing recommended packages is safe here.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "dockerfile",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJu2DfCrjTJ5-0U",
+      "rule": "docker:S8482",
+      "severity": "BLOCKER",
+      "component": "nk1044_Vercel_Clone:builder-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 6,
+      "hash": "9720cc64259956464293470657783bca",
+      "textRange": {
+        "startLine": 6,
+        "endLine": 6,
+        "startOffset": 4,
+        "endOffset": 59
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Avoid executing downloaded artifacts directly without verification.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJu2DfCrjTJ5-0V",
+      "rule": "docker:S6506",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:builder-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 6,
+      "hash": "9720cc64259956464293470657783bca",
+      "textRange": {
+        "startLine": 6,
+        "endLine": 6,
+        "startOffset": 4,
+        "endOffset": 50
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Not enforcing HTTPS here might allow for redirections to insecure websites. Make sure it is safe here.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "cryptography",
+        "cwe",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJu2DfCrjTJ5-0W",
+      "rule": "docker:S6500",
+      "severity": "MINOR",
+      "component": "nk1044_Vercel_Clone:builder-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 9,
+      "hash": "5a41fff7e5a25700c45e33e12c123274",
+      "textRange": {
+        "startLine": 9,
+        "endLine": 9,
+        "startOffset": 4,
+        "endOffset": 19
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure automatically installing recommended packages is safe here.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "dockerfile",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJu2DfCrjTJ5-0X",
+      "rule": "docker:S6500",
+      "severity": "MINOR",
+      "component": "nk1044_Vercel_Clone:builder-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 10,
+      "hash": "f59fcdea928ee6f5f5a7f953bc59b9f7",
+      "textRange": {
+        "startLine": 10,
+        "endLine": 10,
+        "startOffset": 4,
+        "endOffset": 19
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure automatically installing recommended packages is safe here.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "dockerfile",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "CODE_SMELL",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJu2DfCrjTJ5-0Y",
+      "rule": "docker:S8543",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:builder-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 18,
+      "hash": "67e3d12ef1313bc2af677065f4d602e1",
+      "textRange": {
+        "startLine": 18,
+        "endLine": 18,
+        "startOffset": 4,
+        "endOffset": 15
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Using dependencies without locking resolved versions is security-sensitive.",
+      "effort": "1h",
+      "debt": "1h",
+      "author": "author@example.com",
+      "tags": [],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJu2DfCrjTJ5-0Z",
+      "rule": "docker:S6505",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:builder-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 18,
+      "hash": "67e3d12ef1313bc2af677065f4d602e1",
+      "textRange": {
+        "startLine": 18,
+        "endLine": 18,
+        "startOffset": 4,
+        "endOffset": 15
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJt2DfCrjTJ5-0K",
+      "rule": "javascript:S5689",
+      "severity": "MINOR",
+      "component": "nk1044_Vercel_Clone:builder-server/script.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 10,
+      "hash": "4af77bcf43147b78489dd9c4043bfe01",
+      "textRange": {
+        "startLine": 10,
+        "endLine": 10,
+        "startOffset": 7,
+        "endOffset": 10
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "This framework implicitly discloses version information by default. Make sure it is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe",
+        "express.js",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJt2DfCrjTJ5-0L",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:builder-server/script.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 56,
+      "hash": "07c4d38ef7ba1656cd44b476cb5fb76d",
+      "textRange": {
+        "startLine": 56,
+        "endLine": 56,
+        "startOffset": 8,
+        "endOffset": 49
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJt2DfCrjTJ5-0M",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:builder-server/script.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 77,
+      "hash": "ce88490e6979f6554821473beabfcc07",
+      "textRange": {
+        "startLine": 77,
+        "endLine": 77,
+        "startOffset": 12,
+        "endOffset": 40
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJt2DfCrjTJ5-0N",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:builder-server/script.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 79,
+      "hash": "d6211b4317a9182613e790bea28a7e19",
+      "textRange": {
+        "startLine": 79,
+        "endLine": 79,
+        "startOffset": 12,
+        "endOffset": 53
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJt2DfCrjTJ5-0O",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:builder-server/script.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 105,
+      "hash": "04adec2f750a44f71f318d82f14036ba",
+      "textRange": {
+        "startLine": 105,
+        "endLine": 105,
+        "startOffset": 8,
+        "endOffset": 48
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJt2DfCrjTJ5-0P",
+      "rule": "javascript:S2189",
+      "severity": "BLOCKER",
+      "component": "nk1044_Vercel_Clone:builder-server/script.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 114,
+      "hash": "6679fa07d5cd0b8180e541cc97b31026",
+      "textRange": {
+        "startLine": 114,
+        "endLine": 114,
+        "startOffset": 4,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Correct this loop's end condition to not be invariant.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "author@example.com",
+      "tags": [],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJt2DfCrjTJ5-0Q",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:builder-server/script.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 129,
+      "hash": "d2140455fa701a0a731aab585728a82a",
+      "textRange": {
+        "startLine": 129,
+        "endLine": 129,
+        "startOffset": 16,
+        "endOffset": 64
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJt2DfCrjTJ5-0R",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:builder-server/script.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 170,
+      "hash": "2b60e38e4e5b8b8b45da13002cf994f4",
+      "textRange": {
+        "startLine": 170,
+        "endLine": 170,
+        "startOffset": 4,
+        "endOffset": 19
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ_2DfCrjTJ5-03",
+      "rule": "docker:S6471",
+      "severity": "MINOR",
+      "component": "nk1044_Vercel_Clone:deployment-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 1,
+      "hash": "90ac34d158d0cfcc6fc7c9dba299583c",
+      "textRange": {
+        "startLine": 1,
+        "endLine": 1,
+        "startOffset": 0,
+        "endOffset": 14
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The \"node\" image runs with \"root\" as the default user. Make sure it is safe here.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe",
+        "dockerfile",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ_2DfCrjTJ5-04",
+      "rule": "docker:S8543",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:deployment-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 6,
+      "hash": "67e3d12ef1313bc2af677065f4d602e1",
+      "textRange": {
+        "startLine": 6,
+        "endLine": 6,
+        "startOffset": 4,
+        "endOffset": 15
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Using dependencies without locking resolved versions is security-sensitive.",
+      "effort": "1h",
+      "debt": "1h",
+      "author": "author@example.com",
+      "tags": [],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ_2DfCrjTJ5-05",
+      "rule": "docker:S6505",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:deployment-server/Dockerfile",
+      "project": "nk1044_Vercel_Clone",
+      "line": 6,
+      "hash": "67e3d12ef1313bc2af677065f4d602e1",
+      "textRange": {
+        "startLine": 6,
+        "endLine": 6,
+        "startOffset": 4,
+        "endOffset": 15
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovKA2DfCrjTJ5-06",
+      "rule": "javascript:S5689",
+      "severity": "MINOR",
+      "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 10,
+      "hash": "4af77bcf43147b78489dd9c4043bfe01",
+      "textRange": {
+        "startLine": 10,
+        "endLine": 10,
+        "startOffset": 6,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "This framework implicitly discloses version information by default. Make sure it is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe",
+        "express.js",
+        "former-hotspot"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovKA2DfCrjTJ5-0-",
+      "rule": "jssecurity:S5145",
+      "severity": "MINOR",
+      "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 62,
+      "hash": "cab5bc350582b49f99b24d63d6041f1c",
+      "textRange": {
+        "startLine": 62,
+        "endLine": 62,
+        "startOffset": 16,
+        "endOffset": 19
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 62,
+                "endLine": 62,
+                "startOffset": 16,
+                "endOffset": 19
+              },
+              "msg": "Sink: this invocation is not safe; a malicious value can be used as argument"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 62,
+                "endLine": 62,
+                "startOffset": 33,
+                "endOffset": 41
+              },
+              "msg": "A malicious value was previously assigned to field \u2018filePath\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 50,
+                "endLine": 50,
+                "startOffset": 12,
+                "endOffset": 20
+              },
+              "msg": "A malicious value can be assigned to field \u2018filePath\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 50,
+                "endLine": 50,
+                "startOffset": 27,
+                "endOffset": 31
+              },
+              "msg": "Source: a user can craft an HTTP request with malicious content"
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Log Injection via unsanitized user input",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovKA2DfCrjTJ5-08",
+      "rule": "jssecurity:S6549",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 75,
+      "hash": "d2266c3be6177952aa00527a0d7254f9",
+      "textRange": {
+        "startLine": 75,
+        "endLine": 75,
+        "startOffset": 15,
+        "endOffset": 25
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 75,
+                "endLine": 75,
+                "startOffset": 15,
+                "endOffset": 25
+              },
+              "msg": "Sink: this invocation is not safe; a malicious value can be used as argument"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 75,
+                "endLine": 75,
+                "startOffset": 26,
+                "endOffset": 35
+              },
+              "msg": "A malicious value was previously assigned to field \u2018indexPath\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 73,
+                "endLine": 73,
+                "startOffset": 14,
+                "endOffset": 23
+              },
+              "msg": "A malicious value can be assigned to field \u2018indexPath\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 73,
+                "endLine": 73,
+                "startOffset": 39,
+                "endOffset": 73
+              },
+              "msg": "This concatenation can propagate malicious content to the newly created string"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 73,
+                "endLine": 73,
+                "startOffset": 63,
+                "endOffset": 71
+              },
+              "msg": "A malicious value was previously assigned to field \u2018filePath\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 50,
+                "endLine": 50,
+                "startOffset": 12,
+                "endOffset": 20
+              },
+              "msg": "A malicious value can be assigned to field \u2018filePath\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 50,
+                "endLine": 50,
+                "startOffset": 27,
+                "endOffset": 31
+              },
+              "msg": "Source: a user can craft an HTTP request with malicious content"
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Filesystem Oracle via unsanitized user input",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovKA2DfCrjTJ5-09",
+      "rule": "jssecurity:S2083",
+      "severity": "BLOCKER",
+      "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 76,
+      "hash": "5d9cfaa9bea70e3bd29e57de51b5099f",
+      "textRange": {
+        "startLine": 76,
+        "endLine": 76,
+        "startOffset": 50,
+        "endOffset": 58
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 76,
+                "endLine": 76,
+                "startOffset": 50,
+                "endOffset": 58
+              },
+              "msg": "Sink: this invocation is not safe; a malicious value can be used as argument"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 76,
+                "endLine": 76,
+                "startOffset": 59,
+                "endOffset": 68
+              },
+              "msg": "A malicious value was previously assigned to field \u2018indexPath\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 73,
+                "endLine": 73,
+                "startOffset": 14,
+                "endOffset": 23
+              },
+              "msg": "A malicious value can be assigned to field \u2018indexPath\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 73,
+                "endLine": 73,
+                "startOffset": 39,
+                "endOffset": 73
+              },
+              "msg": "This concatenation can propagate malicious content to the newly created string"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 73,
+                "endLine": 73,
+                "startOffset": 63,
+                "endOffset": 71
+              },
+              "msg": "A malicious value was previously assigned to field \u2018filePath\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 50,
+                "endLine": 50,
+                "startOffset": 12,
+                "endOffset": 20
+              },
+              "msg": "A malicious value can be assigned to field \u2018filePath\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 50,
+                "endLine": 50,
+                "startOffset": 27,
+                "endOffset": 31
+              },
+              "msg": "Source: a user can craft an HTTP request with malicious content"
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Path Traversal via unsanitized user input",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovKA2DfCrjTJ5-07",
+      "rule": "jssecurity:S5131",
+      "severity": "BLOCKER",
+      "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+      "project": "nk1044_Vercel_Clone",
+      "line": 81,
+      "hash": "8b9ad9185fd5e6c283b896cfd168d446",
+      "textRange": {
+        "startLine": 81,
+        "endLine": 81,
+        "startOffset": 24,
+        "endOffset": 28
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 81,
+                "endLine": 81,
+                "startOffset": 24,
+                "endOffset": 28
+              },
+              "msg": "Sink: this invocation is not safe; a malicious value can be used as argument"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 81,
+                "endLine": 81,
+                "startOffset": 29,
+                "endOffset": 80
+              },
+              "msg": "This concatenation can propagate malicious content to the newly created string"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 81,
+                "endLine": 81,
+                "startOffset": 32,
+                "endOffset": 40
+              },
+              "msg": "A malicious value was previously assigned to field \u2018filePath\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 50,
+                "endLine": 50,
+                "startOffset": 12,
+                "endOffset": 20
+              },
+              "msg": "A malicious value can be assigned to field \u2018filePath\u2019"
+            },
+            {
+              "component": "nk1044_Vercel_Clone:deployment-server/index.js",
+              "textRange": {
+                "startLine": 50,
+                "endLine": 50,
+                "startOffset": 27,
+                "endOffset": 31
+              },
+              "msg": "Source: a user can craft an HTTP request with malicious content"
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Reflected XSS via unsanitized user input",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "author@example.com",
+      "tags": [
+        "cwe"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "VULNERABILITY",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJ22DfCrjTJ5-0q",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Components/Auth.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 50,
+      "hash": "ae41048d5a84781f70523b3a0c12c85c",
+      "textRange": {
+        "startLine": 50,
+        "endLine": 50,
+        "startOffset": 8,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJx2DfCrjTJ5-0f",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/NewProjectPage.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 41,
+      "hash": "fb000dc01f49bacc716e9ac0dc407a70",
+      "textRange": {
+        "startLine": 41,
+        "endLine": 41,
+        "startOffset": 8,
+        "endOffset": 24
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJx2DfCrjTJ5-0g",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/NewProjectPage.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 44,
+      "hash": "ee904246493a06ea935635b5e89ae76b",
+      "textRange": {
+        "startLine": 44,
+        "endLine": 44,
+        "startOffset": 8,
+        "endOffset": 32
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJx2DfCrjTJ5-0i",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/NewProjectPage.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 66,
+      "hash": "ec1fc80a072c4b07f353cb09e3df3e7e",
+      "textRange": {
+        "startLine": 66,
+        "endLine": 66,
+        "startOffset": 8,
+        "endOffset": 44
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKDovJv2DfCrjTJ5-0a",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "nk1044_Vercel_Clone:frontend/src/Pages/Project_SubPage.jsx",
+      "project": "nk1044_Vercel_Clone",
+      "line": 27,
+      "hash": "fb000dc01f49bacc716e9ac0dc407a70",
+      "textRange": {
+        "startLine": 27,
+        "endLine": 27,
+        "startOffset": 6,
+        "endOffset": 22
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "author@example.com",
+      "tags": [
+        "async",
+        "es2017",
+        "promise",
+        "type-dependent"
+      ],
+      "creationDate": "2024-12-23T17:34:40+0000",
+      "updateDate": "2026-12-17T10:53:25+0000",
+      "type": "BUG",
+      "organization": "nk1044",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "Vercel_Clone",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "18c62b0b-8e60-44f8-9308-b68c0bf4c5fc",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    }
+  ],
+  "components": [
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:application/src/pages/docs/index.tsx",
+      "uuid": "AaKDou9i2DfCrjTJ5-yy",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "index.tsx",
+      "longName": "application/src/pages/docs/index.tsx",
+      "path": "application/src/pages/docs/index.tsx"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:application/src/pages/projects/index.tsx",
+      "uuid": "AaKDou9i2DfCrjTJ5-yu",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "index.tsx",
+      "longName": "application/src/pages/projects/index.tsx",
+      "path": "application/src/pages/projects/index.tsx"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:api-server/controller/user.controller.js",
+      "uuid": "AaKDou9i2DfCrjTJ5-zv",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "user.controller.js",
+      "longName": "api-server/controller/user.controller.js",
+      "path": "api-server/controller/user.controller.js"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:frontend/src/Pages/Home.jsx",
+      "uuid": "AaKDou9i2DfCrjTJ5-zV",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Home.jsx",
+      "longName": "frontend/src/Pages/Home.jsx",
+      "path": "frontend/src/Pages/Home.jsx"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:application/src/pages/projects/[name].tsx",
+      "uuid": "AaKDou9i2DfCrjTJ5-yv",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "[name].tsx",
+      "longName": "application/src/pages/projects/[name].tsx",
+      "path": "application/src/pages/projects/[name].tsx"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:frontend/src/Pages/Login.jsx",
+      "uuid": "AaKDou9i2DfCrjTJ5-zW",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Login.jsx",
+      "longName": "frontend/src/Pages/Login.jsx",
+      "path": "frontend/src/Pages/Login.jsx"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:test/index.js",
+      "uuid": "AaKDou9i2DfCrjTJ5-z8",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "index.js",
+      "longName": "test/index.js",
+      "path": "test/index.js"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:api-server/app.js",
+      "uuid": "AaKDou9i2DfCrjTJ5-zx",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "app.js",
+      "longName": "api-server/app.js",
+      "path": "api-server/app.js"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:api-server/Dockerfile",
+      "uuid": "AaKDou9i2DfCrjTJ5-zy",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Dockerfile",
+      "longName": "api-server/Dockerfile",
+      "path": "api-server/Dockerfile"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:frontend/src/Server/Server.js",
+      "uuid": "AaKDou9i2DfCrjTJ5-zb",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Server.js",
+      "longName": "frontend/src/Server/Server.js",
+      "path": "frontend/src/Server/Server.js"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:application/src/lib/controllers/project.controller.ts",
+      "uuid": "AaKDou9i2DfCrjTJ5-zB",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "project.controller.ts",
+      "longName": "application/src/lib/controllers/project.controller.ts",
+      "path": "application/src/lib/controllers/project.controller.ts"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:deployment-server/index.js",
+      "uuid": "AaKDou9i2DfCrjTJ5-z_",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "index.js",
+      "longName": "deployment-server/index.js",
+      "path": "deployment-server/index.js"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:frontend/utils/Form01/Form01.jsx",
+      "uuid": "AaKDou9i2DfCrjTJ5-zl",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Form01.jsx",
+      "longName": "frontend/utils/Form01/Form01.jsx",
+      "path": "frontend/utils/Form01/Form01.jsx"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:builder-server/script.js",
+      "uuid": "AaKDou9i2DfCrjTJ5-zL",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "script.js",
+      "longName": "builder-server/script.js",
+      "path": "builder-server/script.js"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:deployment-server/Dockerfile",
+      "uuid": "AaKDou9i2DfCrjTJ5-z-",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Dockerfile",
+      "longName": "deployment-server/Dockerfile",
+      "path": "deployment-server/Dockerfile"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:frontend/src/Components/Auth.jsx",
+      "uuid": "AaKDou9i2DfCrjTJ5-zg",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Auth.jsx",
+      "longName": "frontend/src/Components/Auth.jsx",
+      "path": "frontend/src/Components/Auth.jsx"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:application/src/components/Navbar.tsx",
+      "uuid": "AaKDou9i2DfCrjTJ5-yh",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Navbar.tsx",
+      "longName": "application/src/components/Navbar.tsx",
+      "path": "application/src/components/Navbar.tsx"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:frontend/src/Pages/Project_SubPage.jsx",
+      "uuid": "AaKDou9i2DfCrjTJ5-zR",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Project_SubPage.jsx",
+      "longName": "frontend/src/Pages/Project_SubPage.jsx",
+      "path": "frontend/src/Pages/Project_SubPage.jsx"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:frontend/src/Pages/Register.jsx",
+      "uuid": "AaKDou9i2DfCrjTJ5-zS",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Register.jsx",
+      "longName": "frontend/src/Pages/Register.jsx",
+      "path": "frontend/src/Pages/Register.jsx"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:frontend/src/Pages/NewProjectPage.jsx",
+      "uuid": "AaKDou9i2DfCrjTJ5-zT",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "NewProjectPage.jsx",
+      "longName": "frontend/src/Pages/NewProjectPage.jsx",
+      "path": "frontend/src/Pages/NewProjectPage.jsx"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:api-server/controller/Project.controller.js",
+      "uuid": "AaKDou9i2DfCrjTJ5-zu",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Project.controller.js",
+      "longName": "api-server/controller/Project.controller.js",
+      "path": "api-server/controller/Project.controller.js"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:builder-server/Dockerfile",
+      "uuid": "AaKDou9i2DfCrjTJ5-zN",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Dockerfile",
+      "longName": "builder-server/Dockerfile",
+      "path": "builder-server/Dockerfile"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone",
+      "uuid": "AaKDooh7QwQIZ490fmSb",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "Vercel_Clone",
+      "longName": "Vercel_Clone"
+    },
+    {
+      "organization": "nk1044",
+      "key": "nk1044_Vercel_Clone:application/src/pages/auth/index.tsx",
+      "uuid": "AaKDou9i2DfCrjTJ5-y0",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "index.tsx",
+      "longName": "application/src/pages/auth/index.tsx",
+      "path": "application/src/pages/auth/index.tsx"
+    }
+  ],
+  "organizations": [
+    {
+      "key": "nk1044",
+      "name": "Neeraj kumar"
+    }
+  ],
+  "facets": []
+}

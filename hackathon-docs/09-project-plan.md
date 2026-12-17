@@ -4,6 +4,34 @@ This is the chosen idea and its design. Tirion builds from this document. Hackat
 
 ---
 
+## 0. ⚡ MVP scope (current priority, decided 2026-12-17)
+Build the **smallest version that works end to end** first. Everything else in this document is "later, if time allows". Deadlines: MVP done on 1 issue by **Dec 18–19**, a 6-hour run on **Dec 21**.
+
+**MVP = one Omega workflow:** `scout → [per issue: fix → verify → commit → push → open PR → gate] → report`
+- **State:** a per-issue ledger in `.omega/runs/<runId>/ledger.json`, saved after every transition (tmp file + rename). Workflow checkpoints follow recipe 39. Each side effect does an "already done?" check first (section 4). **Skip for now:** the durable-task journal layer, recovery planning, `night:schedule`, omega-memory ranking, Discord, and CI coverage.
+- **SonarQube on the nightshift repo:** keep **Automatic Analysis**. There is **no** GitHub Actions scan, so the gate on `main` has no coverage condition. Don't add `sonar-project.properties` or a CI scan workflow.
+- **Run loop:** `npm run night:run` processes the queue, then stays in watch mode until `RUN_UNTIL`. That alone is enough for the 6-hour run.
+- **Tirion is flaky on the Claude plan.** The Claude Code connection sometimes fails with "Claude Code stopped before it answered", exit code 1. Treat that message, and exit code 75, as **retryable**: retry the same issue up to 2 times, resuming with `--continue` or starting fresh. Only then mark it `failed(tirion)`. Never count a provider drop as a failed fix.
+
+**Files already prepared, outside Tirion (support files, not agent logic):**
+| File | Purpose |
+|---|---|
+| `config/rule-tiers.json` | auto, careful, and report-only rules, plus paths to skip |
+| `config/verify.json` | how to verify each `Vercel_Clone` package (checked against its real `package.json` files) |
+| `prompts/fixer-task.md` | the task template the Fixer fills in for `tirion --prompt @file` (`{{placeholders}}`) |
+| `templates/morning-report.md` | the Morning Report layout (`{{placeholders}}`, `{{#section}}` loops) |
+| `config/local-gate.json` | maps SonarQube rules to ESLint rules (sonarjs, jsx-a11y) for the local pre-merge gate |
+| `test/fixtures/sonar/*.json` | **real** SonarQube API responses for `nk1044_Vercel_Clone`, used in unit tests (author emails scrubbed) |
+| `scripts/tstep.sh` | developer helper that runs a Tirion step headless and auto-resumes when the connection drops |
+
+**Gate (decided 2026-12-17): local SonarJS pre-check, then SonarQube Cloud after merge.**
+- SonarQube Cloud on the Free plan **did not analyze PRs** on `nk1044_Vercel_Clone`. Smoke-test PR #2 targets main, and no analysis came after more than 20 minutes, draft or ready, even after a new push. The SonarQube MCP server's local `analyze_code_snippet` returned 0 issues on files with known issues, so it is unusable.
+- **Before the PR is marked ready**, the Gatekeeper runs ESLint with SonarSource's official **`eslint-plugin-sonarjs`** and **`eslint-plugin-jsx-a11y`**, using our own config, on the changed files **before and after** the fix. It passes when the target rule no longer fires and no mapped rule fires more often. The mapping and details are in **`config/local-gate.json`**. This was verified to match SonarQube Cloud's issues line for line.
+- Rules with no local equivalent (S9383 promises, Docker rules) are gated by the Fixer's verify step only. Their PRs say "will be confirmed by SonarQube on merge".
+- **After the human merges**, SonarQube Cloud's main-branch analysis is the final gate. The next night, Scout checks whether each merged fix's issue is gone and the gate on `main` is OK, and reports "✅ confirmed by SonarQube" or "❌ SonarQube still sees it" in the Morning Report.
+- Open **normal (non-draft) PRs**. Don't poll `api/project_pull_requests` in the MVP.
+- Possible upgrade: SonarQube Cloud's **OSS plan** analyzes PRs on public, OSI-licensed repos. Check whether the organization can switch from Free to OSS under Administration → Billing. If it can, add PR-gate polling as a second check.
+
 ## 1. Why this idea
 
 ### Our constraints
