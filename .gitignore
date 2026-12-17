@@ -1,0 +1,51 @@
+# --- Secrets (NEVER commit; hackathon rule) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# --- Node ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.pnpm-store/
+
+# --- Build / test output ---
+dist/
+build/
+out/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+.scannerwork/
+
+# --- Python (in case of omega-client scripts) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- Agent working dirs (clones of target repos the agents operate on) ---
+workspace/
+tmp/
+
+# --- Runtime state ---
+# Omega's crash-safe state store should NOT be committed (it's local runtime state).
+# If Omega/Tirion writes state to a different folder, add it here.
+.omega/
+state/
+
+# NOTE: runs/ is intentionally NOT ignored: the 6h+ run logs are a required deliverable.
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
