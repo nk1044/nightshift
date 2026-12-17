@@ -1,6 +1,6 @@
 # Prompts for Tirion
 
-**How to run:** use `scripts/tstep.sh "<prompt>"`, which resumes automatically when the connection drops, or start `tirion` and paste the prompt. Use one prompt per session. After each step, Tirion updates `docs/PROGRESS.md`.
+**How to run:** each step's prompt is also saved as its own file in `prompts/tirion/step-<x>.md`. Run `scripts/tstep.sh "@$PWD/prompts/tirion/step-a.md"`, which resumes automatically when the connection drops, or start `tirion` and paste the prompt. Use one prompt per session. After each step, Tirion updates `docs/PROGRESS.md`.
 
 Rules for every prompt: never run `tirion` inside a Tirion session (write the command into `scripts/` and ask me to run it), keep chat replies short, and put long output in files.
 
