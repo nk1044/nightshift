@@ -9,6 +9,7 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "night:run": "node src/cli/night-run.ts",
     "lint": "eslint . && tsc --noEmit",
     "test": "node --test \"test/**/*.test.ts\"",
     "test:coverage": "node --test --experimental-test-coverage \"test/**/*.test.ts\""

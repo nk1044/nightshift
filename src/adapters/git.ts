@@ -104,6 +104,13 @@ export function createGit(options: GitOptions) {
     return headSha();
   }
 
+  /** Stages and commits exactly `paths` (anything else in the tree, e.g. an install's lockfile churn, stays out). */
+  async function commitPaths(message: string, paths: readonly string[]): Promise<string> {
+    await run(["add", "-A", "--", ...paths]);
+    await run(["commit", "-m", message, "--", ...paths]);
+    return headSha();
+  }
+
   async function push(branch: string): Promise<void> {
     await run(["push", "--set-upstream", "origin", branch]);
   }
@@ -115,10 +122,10 @@ export function createGit(options: GitOptions) {
     return first ? (first.split(/\s+/)[0] ?? null) : null;
   }
 
-  /** Throws away the working tree changes, including untracked files. Used when verification fails. */
+  /** Throws away the working tree changes, including untracked files (but keeps an untracked node_modules, so installs stay cached). */
   async function discardChanges(): Promise<void> {
     await run(["reset", "--hard"]);
-    await run(["clean", "-fd"]);
+    await run(["clean", "-fd", "-e", "node_modules"]);
   }
 
   /** File content at `ref`, or null when the file does not exist there. */
@@ -140,6 +147,7 @@ export function createGit(options: GitOptions) {
     changedFiles,
     filesChangedSince,
     commitAll,
+    commitPaths,
     push,
     remoteBranchSha,
     discardChanges,

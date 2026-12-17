@@ -15,7 +15,7 @@ export const ISSUE_STATES = [
 export type IssueState = (typeof ISSUE_STATES)[number];
 
 export type FailureKind = "tirion" | "timeout" | "verify" | "diff_guard" | "git" | "github" | "gate";
-export type SkipReason = "quota" | "existing_pr" | "unsafe" | "no_change";
+export type SkipReason = "quota" | "existing_pr" | "unsafe" | "no_change" | "provider_unavailable";
 
 export type IssueEvent =
   | { type: "start_fix" }
