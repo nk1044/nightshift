@@ -19,7 +19,7 @@ _TODO: architecture. Cover how Omega orchestrates the agents, how changes go to 
 
 ## Setup
 ```bash
-cp .env.example .env   # fill in tokens
+cp env.example .env   # fill in tokens
 npm install
 ```
 

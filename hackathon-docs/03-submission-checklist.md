@@ -9,7 +9,7 @@
   - Has an **open-source license** (for example MIT or Apache-2.0).
   - Has a **README** that explains what the agents do and how to run them.
   - The README **lists any AI tools other than Tirion** that you used. Tirion must be the main tool.
-  - **No committed secrets.** Use `.env` locally and commit only `.env.example`.
+  - **No committed secrets.** Use `.env` locally and commit only `env.example`.
 - [ ] **2. SonarQube Cloud project link**
   - Repo connected to SonarQube Cloud, which is free for public projects.
   - The **quality gate passes on `main`**.
@@ -44,7 +44,7 @@
 ```
 README.md           # what the agents do, how to run, other AI tools used
 LICENSE             # open-source
-.env.example        # no real secrets
+env.example        # no real secrets
 runs/               # timestamped run logs, including the 6h+ unattended run
 src/ ...            # Omega agent team
 sonar-project.properties / CI workflow for SonarQube Cloud

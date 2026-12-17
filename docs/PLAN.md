@@ -6,7 +6,7 @@ Sources: `AGENTS.md`, `hackathon-docs/*`, Omega docs and cookbook 39, 41, 46, 52
 ## 0. Findings that shape the design
 
 1. `reference/omega/` holds docs and examples only, with no package source. Every API signature below comes from the docs. Step 1 of the build installs the three packages, checks each API against the real `.d.ts` files, and runs a keyless spike of workflow resume and journal replay before any real code.
-2. The current `.env.example` lists `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` and `OLLAMA_BASE_URL`. That contradicts "Tirion is the only model". They will be removed and the plan §8 keys added.
+2. The current `env.example` lists `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` and `OLLAMA_BASE_URL`. That contradicts "Tirion is the only model". They will be removed and the plan §8 keys added.
 3. `runs/` is intentionally not gitignored (it is a deliverable). Omega state and the target clone live in `.omega/` and `workspace/`, which are ignored. Only logs and the morning report go in `runs/`.
 4. Node 22.23 strips TypeScript types natively, so there is no `tsx` and no build step. This implies `erasableSyntaxOnly`, `.ts` import extensions and no enums. `node --test` provides tests and lcov coverage with no extra package.
 5. Keeping this repo's SonarQube gate green needs: real coverage on new code, a CI workflow that runs the scanner with `sonar-project.properties`, and a `SONAR_TOKEN` secret in the GitHub repo (only the owner can add it).
@@ -159,7 +159,7 @@ Scripts:
 - `lint`: `eslint . && tsc --noEmit`
 - `test`: `node --test --experimental-test-coverage --test-reporter=lcov`
 
-## 7. Config (`.env.example`)
+## 7. Config (`env.example`)
 
 Removed: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OLLAMA_BASE_URL`.
 Kept or added: `GITHUB_TOKEN`, `TARGET_REPO`, `SONAR_TOKEN`, `SONAR_ORGANIZATION`, `SONAR_HOST_URL`, `TARGET_SONAR_PROJECT_KEY`, `WORKSPACE_DIR`, `RUN_LOG_DIR`, `MORNING_REPORT_WEBHOOK_URL`, `MAX_FIXES_PER_NIGHT=12`, `RUN_UNTIL=07:00`, `TIRION_MAX_MODEL_REQUESTS=25`, `TIRION_TIMEOUT_SECONDS=900`.
@@ -172,7 +172,7 @@ The old `SONAR_PROJECT_KEY` is replaced by `TARGET_SONAR_PROJECT_KEY` (the targe
 2. Pure domain code and its tests: state machine, Scout filter, gate decision.
 3. Adapters, durable layer, run logger.
 4. Workflows, orchestrator, the two CLIs, npm scripts.
-5. `.env.example`, CI and Sonar config. Run `lint` and `test` and show the results.
+5. `env.example`, CI and Sonar config. Run `lint` and `test` and show the results.
 
 ## 9. Open questions
 

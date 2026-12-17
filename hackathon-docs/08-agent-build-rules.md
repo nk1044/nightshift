@@ -17,10 +17,15 @@ These rules come straight from the hackathon's requirements. Breaking one can di
 9. **Scheduling.** The team must be able to run overnight on a schedule (see cookbook `41-nightly-scheduled-agent`), and it must keep running for at least 6 hours.
 10. **Morning report.** At the end of a run, produce a short and honest summary: what was done, what failed, crash and resume events, gate status, and what needs a human.
 
+## Tirion + `.env*` files (IMPORTANT)
+- **Never read, cat, grep or open any file whose name starts with `.env`** (`.env`, `.env.*`). With the Claude Code provider, Tirion treats `.env*` as sensitive and moves the command to the background, which breaks the session ("Claude Code stopped before it answered"). This was reproduced on 2026-12-17.
+- The example config is **`env.example`** (no leading dot). Read that one.
+- Code loads `.env` at runtime with `process.loadEnvFile()`. The agent never needs to look inside it.
+
 ## Repo hygiene
 - Include a `README.md` covering what the agents do, the architecture and roles, setup, how to run, how to run the pull-the-plug test, and a **list of AI tools used besides Tirion**.
 - Include a `LICENSE` with an open-source license.
-- Include `.env.example` with placeholder values only. **Never commit real secrets.** `.env` goes in `.gitignore`.
+- Include `env.example` with placeholder values only. **Never commit real secrets.** `.env` goes in `.gitignore`.
 - Keep the SonarQube quality gate on `main` green. Fix new issues right away and don't let coverage or duplication slip.
 - Don't add employer code or data.
 
