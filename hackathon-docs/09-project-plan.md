@@ -50,22 +50,27 @@ The design follows Omega cookbook `46-planner-solver-verifier-team` for the role
 
 | Agent | Role | Uses a model? |
 |---|---|---|
-| **Scout** (planner) | Pulls open SonarQube issues for the target project, filters them through the **safe-rule allowlist**, skips test and generated files, sorts by effort, and caps the list at `MAX_FIXES_PER_NIGHT`. Writes the queue to durable state | No. A deterministic filter keeps quota for fixes |
-| **Fixer** (solver) | For each queued issue: creates a branch `night-crew/<issueKey>` in the workspace clone, calls `tirion --prompt` with the rule description, file, and line, runs the repo's tests, and commits | Yes, **Tirion** is the only model user |
+| **Scout** (planner) | Pulls open SonarQube issues for the target project, sorts them into **risk tiers** (below), skips test and generated files, sorts by effort, and caps the list at `MAX_FIXES_PER_NIGHT`. Writes the queue to durable state | No. A deterministic filter keeps quota for fixes |
+| **Fixer** (solver) | For each queued issue: creates a branch `night-crew/<issueKey>` in the workspace clone, calls `tirion --prompt` with the rule description, file, and line, **verifies** the change, and commits. Verification runs the affected package's tests if it has any, otherwise `tsc --noEmit`, otherwise its build or lint. If verification fails, the fix is reverted and recorded as `failed` | Yes, **Tirion** is the only model user |
 | **Gatekeeper** (verifier) | Pushes the branch, opens the PR with `gh`, polls SonarQube until the PR analysis finishes, then checks the quality gate and confirms the targeted issue is gone with no new issues. On a pass it labels the PR `night-crew:ready`. On a fail it closes the PR or marks it draft and records why | No. It only makes API checks |
 | **Reporter** | At the end of the run, writes `runs/<runId>/morning-report.md` and can optionally post it to a Discord webhook | Optional. A template is enough; at most one Tirion call to write a summary |
 
 **Resolved (see 3b):** Omega workflows run without a model key. Scout, Gatekeeper and Reporter are plain workflow steps, and the Fixer runs Tirion as a CLI subagent. Never require an Anthropic or OpenAI API key.
 
-### Safe-rule allowlist (starting set; confirm each rule with `api/rules/show`)
-JavaScript/TypeScript rules only, as `javascript:` or `typescript:` keys:
-- `S1128`: unused import
-- `S1481`: unused local variable
-- `S1854`: useless assignment (dead store)
-- `S4325`: unnecessary type assertion
-- `S3863`: duplicate imports
+### Risk tiers (based on `nk1044_Vercel_Clone`'s real issues, 2026-12-17: 62 open issues across 3,475 lines of code)
+The rules live in `config/rule-tiers.json`, keyed by the full rule key (for example `javascript:S9383`), so the list can be changed without code changes. Anything not listed is **report-only**.
 
-Keep the list in config, for example `config/safe-rules.json`. Anything outside the list is never touched.
+| Tier | What the crew does | Rules (issue count on the target) |
+|---|---|---|
+| **auto**: mechanical, low risk | Fix it, verify it, open a PR, mark ready when the gate passes | `javascript:S6853` label without an associated control (8) · `typescript:S6848` click handler on a non-interactive element (4) · `javascript:S5689` Express discloses its version, fixed with `app.disable('x-powered-by')` (3) · `docker:S6500` add `--no-install-recommends` (3) |
+| **careful**: real fix, needs a human look | Fix it, verify it, open a PR with the label `night-crew:careful-review` | `javascript:S9383` and `typescript:S9383` unhandled promises; add `await` or `.catch` with logging (21) · `javascript:S8786` regex backtracking (2) · `docker:S6471` run as a non-root `USER` (3) · `docker:S6505` `--ignore-scripts` (3) · `docker:S6470` no recursive `COPY .` (1) · `docker:S8543` lock dependency versions (3) |
+| **report-only**: never auto-fixed | Listed under **"Needs you"** in the Morning Report, with a short explanation of each issue | all `jssecurity:*` injection rules (S5145, S5147, S2083, S5131, S6549) · `javascript:S2189` infinite loop, which may be an intentional server loop · `docker:S8482` · `javascript:S5332` clear-text protocol, which may be localhost |
+
+Scout picks issues in this order: **auto first, then careful**. Within each tier it sorts by effort, then caps the list at `MAX_FIXES_PER_NIGHT`.
+
+**Skip any issue that already has an open Night Crew PR**, whether from tonight or an earlier night. Otherwise the crew would fix the same issue again every night until someone merges the PR.
+
+Being honest about the security issues instead of letting the agent try to fix them is part of the "would a real team run this" story.
 
 ---
 
@@ -116,9 +121,11 @@ Keep the list in config, for example `config/safe-rules.json`. Anything outside 
 - Guard the usage quota: set `MAX_FIXES_PER_NIGHT` (start with 10–15), pass `--max-model-requests` and `--timeout` on each Tirion call, and stop fixing when the budget is used up.
 
 ## 7. Target repo
-- **Fork a small or medium MIT- or Apache-licensed JS/TS project** that has tests (`npm test` works) and a few dozen SonarQube code smells.
-- Import the fork into SonarQube Cloud under the same organization, `nk1044`, and set `TARGET_REPO` and `TARGET_SONAR_PROJECT_KEY` in `.env`.
-- **Day-1 smoke test:** open a small PR on the fork and confirm SonarQube Cloud analyzes it and reports a gate status for it (`api/qualitygates/project_status?projectKey=…&pullRequest=N`). The Free plan *should* analyze PRs on public repos. If it doesn't, the fallback is to gate on branch analysis.
+- **Chosen: `nk1044/Vercel_Clone`.** It is the user's own public TypeScript project, a monorepo with `api-server/`, `builder-server/`, `deployment-server/`, `frontend/`, and others. Each package has its own `package.json`, and there are **no tests**.
+  - The Fixer must find the package that contains the issue's file (the nearest `package.json`), run `npm ci` or `npm install` there once per night (cached), and verify using that package's tests, then `tsc --noEmit`, then its build. Use whichever exists, in that order.
+  - Make the verify command configurable for each package in `config/verify.json`, with auto-detection as the default.
+- Import the repo into SonarQube Cloud under the organization `nk1044` as a second project. Then set `TARGET_REPO=nk1044/Vercel_Clone` and `TARGET_SONAR_PROJECT_KEY` in `.env`.
+- **Day-1 smoke test:** open a small PR on the target and confirm that SonarQube Cloud analyzes it and reports a gate status for it (`api/qualitygates/project_status?projectKey=…&pullRequest=N`). The Free plan *should* analyze PRs on public repos. If it doesn't, the fallback is to gate on branch analysis.
 
 ## 8. Config (`.env` additions)
 ```
