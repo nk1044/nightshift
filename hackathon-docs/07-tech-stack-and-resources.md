@@ -7,7 +7,7 @@
 
 ### Model access without an API key
 Tirion can sign in with a subscription you already have instead of an API key:
-- **Claude plan** (Pro/Max), using provider profile `claude-plan` and service `claude_code`. It "runs through your own Claude Code". Requires Claude Code installed and signed in (`claude auth login`), then pick "Claude plan" in Tirion's `/setup`. Details: https://www.tirioncode.com/reference/models/subscriptions/ and https://www.tirioncode.com/reference/models/claude-plan/
+- **Claude plan** (Pro/Max), using provider profile `claude_code` (the name in `tirion providers list`; our model profile is `claude-sonnet`). It "runs through your own Claude Code". Requires Claude Code installed and signed in (`claude auth login`), then pick "Claude plan" in Tirion's `/setup`. Details: https://www.tirioncode.com/reference/models/subscriptions/ and https://www.tirioncode.com/reference/models/claude-plan/
 - **ChatGPT sign-in**, which works on free plans too: `tirion auth login chatgpt --device`
 - **GitHub Copilot**: `tirion auth login github-copilot`
 - **Local model, free**: run `ollama serve`, then `ollama pull qwen3-coder:latest`, then choose Ollama with "No authentication" in `/setup`. Ollama asks for a 65k context window by default, so it needs a decent machine.
@@ -18,7 +18,7 @@ Tirion can sign in with a subscription you already have instead of an API key:
 - `--prompt-permission-mode fail-on-ask` means the run never waits for a human.
 - `--format result-json --result-file out.json` writes a machine-readable result. Read `.final_text`.
 - `--timeout SECONDS` and `--max-model-requests N` set limits.
-- `--build-provider-profile claude-plan` pins the provider.
+- `--build-provider-profile claude_code` pins the provider.
 - `--mcp-config @file` adds MCP servers, such as the SonarQube MCP server.
 
 Exit codes: 0 done, 1 failed, 2 bad command, **75 provider connection lost (safe to retry)**, 130/143 cancelled or timed out.

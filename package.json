@@ -1,0 +1,17 @@
+{
+  "name": "night-crew",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Night Crew: an Omega agent team that fixes SonarQube tech debt overnight, using Tirion headless.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {},
+  "dependencies": {
+    "@future-agi/omega-core": "1.4.2",
+    "@future-agi/omega-memory": "1.4.2",
+    "@future-agi/omega-sdk": "1.4.2"
+  }
+}
