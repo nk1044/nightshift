@@ -12,13 +12,19 @@ We're building **Night Crew**, an Omega agent team that fixes SonarQube tech deb
 
 Constraints:
 - Use Node.js 22 and TypeScript. Install only `@future-agi/omega-core`, `@future-agi/omega-sdk`, and `@future-agi/omega-memory`. **Never install anything from the `@omega` scope.**
-- Before you design anything, read these Omega cookbook recipes at https://github.com/future-agi/omega:
-  - `examples/cookbook/39-crash-safe-workflow`
-  - `41-nightly-scheduled-agent`
-  - `46-planner-solver-verifier-team`
-  - `52-supervise-cli-subagents`
-  - the doc `docs/public-docs/how-to/workflows/resume-after-a-crash.md`
-- We have **no LLM API key**. Our only model access is through Tirion, which runs on a Claude plan. Find out whether Omega crew members can run plain code steps without a model key. Keep Scout, Gatekeeper and Reporter deterministic, and make Tirion the only model the system uses.
+- Omega's docs and examples are cloned locally at `reference/omega/`. Read them there, not on the web. Before designing anything, read:
+  - `reference/omega/docs/public-docs/get-started/coding-agents.md`
+  - these cookbook recipes in `reference/omega/examples/cookbook/`:
+    - `39-crash-safe-workflow`
+    - `41-nightly-scheduled-agent`
+    - `46-planner-solver-verifier-team`
+    - `52-supervise-cli-subagents`
+  - these docs in `reference/omega/docs/public-docs/how-to/workflows/`:
+    - `resume-after-a-crash.md`
+    - `make-side-effects-idempotent.md`
+    - `schedule-a-nightly-agent.md`
+- The recipes import from `@omega/core`, which is a name used only inside Omega's own repo. In our code always use `@future-agi/omega-core`, and don't import the cookbook's `_shared` helpers. Section 3b of the plan has the other findings.
+- We have **no LLM API key**. Our only model access is through Tirion, which runs on a Claude plan. As section 3b explains, Scout, Gatekeeper and Reporter are plain workflow steps, and the Fixer runs Tirion as a CLI worker in the style of recipe 52. Tirion must be the only model the system uses.
 - Durable state goes through Omega, with every step idempotent as described in plan section 4. On restart, log `RESUMED … from step n/m`, and never redo finished issues.
 - Logs go to `runs/<ISO-timestamp>/`: `run.log`, `events.jsonl`, and `morning-report.md`. Write a heartbeat every 10 minutes.
 - Read all configuration from `.env`. Update `.env.example` with the new keys from plan section 8. Never commit secrets.
@@ -29,7 +35,7 @@ First, show me a plan that covers:
 1. how Omega maps to the four roles
 2. the state machine and where it is persisted
 3. the exact `tirion --prompt` command the Fixer will run
-4. what you found about Omega needing a model key
+4. which Omega APIs you'll use, with the doc or recipe each one comes from
 5. the file layout
 
 Wait for my approval before writing any code.

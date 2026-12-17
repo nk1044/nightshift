@@ -55,7 +55,7 @@ The design follows Omega cookbook `46-planner-solver-verifier-team` for the role
 | **Gatekeeper** (verifier) | Pushes the branch, opens the PR with `gh`, polls SonarQube until the PR analysis finishes, then checks the quality gate and confirms the targeted issue is gone with no new issues. On a pass it labels the PR `night-crew:ready`. On a fail it closes the PR or marks it draft and records why | No. It only makes API checks |
 | **Reporter** | At the end of the run, writes `runs/<runId>/morning-report.md` and can optionally post it to a Discord webhook | Optional. A template is enough; at most one Tirion call to write a summary |
 
-Open question for Tirion's planning step: check whether Omega crew members can run **plain code steps without their own model key**. If Omega needs a model even for the deterministic agents, route through Tirion (recipe 52) or a free local Ollama model. Do **not** require an Anthropic or OpenAI API key, because we don't have one.
+**Resolved (see 3b):** Omega workflows run without a model key. Scout, Gatekeeper and Reporter are plain workflow steps, and the Fixer runs Tirion as a CLI subagent. Never require an Anthropic or OpenAI API key.
 
 ### Safe-rule allowlist (starting set; confirm each rule with `api/rules/show`)
 JavaScript/TypeScript rules only, as `javascript:` or `typescript:` keys:
@@ -68,6 +68,31 @@ JavaScript/TypeScript rules only, as `javascript:` or `typescript:` keys:
 Keep the list in config, for example `config/safe-rules.json`. Anything outside the list is never touched.
 
 ---
+
+## 3b. Research findings (checked 2026-12-17 against Omega v1.4.2)
+- **Local copy:** Omega's docs and examples are cloned at `reference/omega/` (gitignored, read-only). Read the docs there instead of fetching them from the web.
+  - **Start with** `reference/omega/docs/public-docs/get-started/coding-agents.md`, which Omega wrote specifically for coding agents.
+- **Published packages:** `@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`, and the `@future-agi/omega` CLI, all at v1.4.2.
+- ⚠️ **Import-name trap:** the cookbook recipes import from `@omega/core` and `@omega/core/testing`. Those are names used inside Omega's own monorepo. In our project, **always write `@future-agi/omega-core`** and never install `@omega/*`. The cookbook's `../_shared/fixtures.mjs` helpers are not published, so don't import them.
+- **No model key is needed for the orchestration.**
+  - Recipe 39 (`defineWorkflow` + `AgentWorkflowRunner`, from core) runs without a key. Workflow steps can be plain code, and only optional agent steps call a model.
+  - Recipe 52 (`CommandSubagentRunner`, `SubagentSupervisor`, `createShellSubagentProfile`, `LocalSandbox`) runs a CLI program as a worker and calls no model itself. **This is how the Fixer runs Tirion.**
+  - So Scout, Gatekeeper and Reporter can be plain workflow steps, and Tirion is the only model user.
+- **Durability:**
+  - Checkpoints are saved after each superstep, so finished steps never rerun on resume.
+  - However, **the step that was in flight when the process died DOES rerun** unless a durable tool journal is configured. That's why every side effect needs its own idempotency check (section 4).
+  - Read `docs/public-docs/how-to/workflows/make-side-effects-idempotent.md`, `resume-after-a-crash.md`, `recover-a-crashed-process.md`, and `save-checkpoints-to-your-own-store.md`. The warning `OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT` is expected unless a journal is set up.
+- **Running Tirion as a worker:**
+  - `LocalSandbox` with `inheritEnv: false` passes only PATH, HOME and TMPDIR plus the profile's `env`. Tirion needs the **real HOME** so it can find `~/.tirion` and the Claude Code login. Never point HOME at a temporary folder.
+  - Pass only the env vars Tirion needs. Don't pass SONAR_TOKEN or GITHUB_TOKEN to it.
+- **Tirion headless command (Fixer):**
+  ```bash
+  tirion --prompt @<task-file.md> --cd <workspace-clone> --mode build \
+    --prompt-permission-mode fail-on-ask --format result-json --result-file <out.json> \
+    --timeout $TIRION_TIMEOUT_SECONDS --max-model-requests $TIRION_MAX_MODEL_REQUESTS --quiet
+  ```
+  - Exit codes: 0 means done, 1 failed, 2 bad command, **75 means the provider connection was lost, so retry with backoff**, and 130/143 mean cancelled or timed out. The result JSON has `.outcome.status` and `.final_text`.
+  - Verified: Tirion runs headless on the `claude_code` profile with model `claude-sonnet-5-5`.
 
 ## 4. Durable state and pull-the-plug design
 - Every issue is tracked through these states: `queued → fixing → committed → pushed → pr_open → gate_pending → passed | failed | skipped`.

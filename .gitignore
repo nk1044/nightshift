@@ -49,3 +49,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 *.swp
+
+# --- Local reference copies (read-only docs for Tirion; not part of the project) ---
+reference/
