@@ -15,6 +15,7 @@ Fetched: 2026-12-17. If anything here conflicts with the live site, **the live s
 | [06-rules-and-eligibility.md](06-rules-and-eligibility.md) | Eligibility, teams, allowed code, disqualifiers, FAQ |
 | [07-tech-stack-and-resources.md](07-tech-stack-and-resources.md) | Tirion, Omega, and SonarQube setup notes, plus every useful link |
 | [08-agent-build-rules.md](08-agent-build-rules.md) | **Hard constraints for the coding agent.** Read this before writing code |
+| [09-project-plan.md](09-project-plan.md) | **The chosen idea (Night Crew) and its design**: agents, state, logs, timeline, demo script |
 
 ## Key dates (IST)
 - Hacking starts: **Thu Dec 17, 2026, 12:01 AM IST**

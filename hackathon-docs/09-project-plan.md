@@ -1,0 +1,131 @@
+# Project Plan: "Night Crew", a tech-debt night shift
+
+This is the chosen idea and its design. Tirion builds from this document. Hackathon rules are in [08-agent-build-rules.md](08-agent-build-rules.md).
+
+---
+
+## 1. Why this idea
+
+### Our constraints
+- The only model access is a **Claude subscription**, used through Tirion's `claude_code` profile. There is no API key, so every model call counts against the plan's usage limit.
+- The run happens on a **single Mac with no Docker**, with Node 22 and Java available.
+- **SonarQube Cloud is on the Free plan**, so Vortex is not available.
+- There are about **6 days**. The run must last **6+ hours unattended** and must survive the **pull-the-plug test**.
+
+### All 9 ideas scored
+"Sonar fit" is how central SonarQube is to the idea. It affects the 25-point Tirion/Sonar category and the 20-point "work together" category, which is also the tie-break. "Feasible" means we can build it ourselves. "Demo" means its value is obvious in 3 minutes.
+
+| # | Idea | Sonar fit | Feasible | Demo | Input data is real? | Verdict |
+|---|---|---|---|---|---|---|
+| 1 | **Tech debt night crew** | ★★★ SonarQube is both the input and the gate | ★★★ only REST APIs, gh, and git | ★★★ issue → PR → gate passed | ✅ any OSS repo already has Sonar issues | **🏆 Pick** |
+| 2 | Dependency night watch | ★★ gate only | ★★★ | ★★ | ✅ | Runner-up. Dependabot already does most of this, so it scores lower on "would a team run it" |
+| 3 | Flaky test hunter | ★ | ★★ | ★★ | ❌ We would have to plant flaky tests, which risks looking like a staged demo | ✗ |
+| 4 | Issue triage desk | ★ | ★★ | ★★ | ❌ A fork has no incoming issues | ✗ |
+| 5 | Incident watcher | ★★ | ★ needs a live system and logs | ★★ | ❌ | ✗ |
+| 6 | Docs drift fixer | ★ | ★★ | ★ correctness is subjective | ✅ | ✗ |
+| 7 | PR babysitter | ★★ | ★★ | ★★ | ❌ Few PRs come in overnight | ✗ |
+| 8 | Alert triage | ★★ | ★ needs an alert source | ★ | ❌ | ✗ |
+| 9 | Config drift | ★★ | ✗ needs a k8s or Terraform cluster | ★★ | ❌ | ✗ |
+
+### Why #1 wins on the scorecard
+| Points | Criterion | How Night Crew scores |
+|---|---|---|
+| 25 | Tirion + SonarQube | Tirion builds the project, Tirion headless does every fix, and SonarQube supplies both the work list and the gate |
+| 25 | Omega | Three clear roles. Each Sonar issue is a durable step, so a restart skips finished issues. The run is long and the log is readable |
+| 20 | Work together | This hits the **"Best" tier by design**: Omega agents read SonarQube, pass every change to Tirion, and nothing merges until the quality gate passes |
+| 20 | Real team would run it? | It only makes safe fixes from an allowlist, never merges on its own, has a nightly fix limit, and ends with an honest morning report. Teams really do have tech-debt backlogs |
+| 10 | Demo | The demo is easy to follow: SonarQube issue → Tirion fix → PR → gate passes, with a crash and resume in the middle |
+
+The **Morning Report bonus** comes for free, because the morning report is already part of the design.
+
+---
+
+## 2. What it does, in one paragraph
+Every night, **Night Crew** reads open SonarQube issues on a target repo and keeps only the low-risk ones. For each issue it asks **Tirion** (headless) to make the smallest fix. It runs the repo's tests, opens one PR per fix, and waits for **SonarQube's PR analysis**. It marks the PR *ready* only if the **quality gate passes** and the targeted issue is gone. It never merges anything itself. In the morning it writes a **Morning Report** covering what was fixed, what failed and why, any crash and resume events, and the PRs waiting for a human.
+
+---
+
+## 3. Agents (Omega crew)
+The design follows Omega cookbook `46-planner-solver-verifier-team` for the roles, `52-supervise-cli-subagents` for Tirion as a worker, `39-crash-safe-workflow` for durability, and `41-nightly-scheduled-agent` for the schedule.
+
+| Agent | Role | Uses a model? |
+|---|---|---|
+| **Scout** (planner) | Pulls open SonarQube issues for the target project, filters them through the **safe-rule allowlist**, skips test and generated files, sorts by effort, and caps the list at `MAX_FIXES_PER_NIGHT`. Writes the queue to durable state | No. A deterministic filter keeps quota for fixes |
+| **Fixer** (solver) | For each queued issue: creates a branch `night-crew/<issueKey>` in the workspace clone, calls `tirion --prompt` with the rule description, file, and line, runs the repo's tests, and commits | Yes, **Tirion** is the only model user |
+| **Gatekeeper** (verifier) | Pushes the branch, opens the PR with `gh`, polls SonarQube until the PR analysis finishes, then checks the quality gate and confirms the targeted issue is gone with no new issues. On a pass it labels the PR `night-crew:ready`. On a fail it closes the PR or marks it draft and records why | No. It only makes API checks |
+| **Reporter** | At the end of the run, writes `runs/<runId>/morning-report.md` and can optionally post it to a Discord webhook | Optional. A template is enough; at most one Tirion call to write a summary |
+
+Open question for Tirion's planning step: check whether Omega crew members can run **plain code steps without their own model key**. If Omega needs a model even for the deterministic agents, route through Tirion (recipe 52) or a free local Ollama model. Do **not** require an Anthropic or OpenAI API key, because we don't have one.
+
+### Safe-rule allowlist (starting set; confirm each rule with `api/rules/show`)
+JavaScript/TypeScript rules only, as `javascript:` or `typescript:` keys:
+- `S1128`: unused import
+- `S1481`: unused local variable
+- `S1854`: useless assignment (dead store)
+- `S4325`: unnecessary type assertion
+- `S3863`: duplicate imports
+
+Keep the list in config, for example `config/safe-rules.json`. Anything outside the list is never touched.
+
+---
+
+## 4. Durable state and pull-the-plug design
+- Every issue is tracked through these states: `queued → fixing → committed → pushed → pr_open → gate_pending → passed | failed | skipped`.
+- State is saved **after every transition** using Omega's durable store. This is the core of recipe 39.
+- **Every step is idempotent**, meaning it is safe to repeat:
+  - Before calling Tirion: if the branch already has a Night Crew commit for this issue, skip to `committed`.
+  - Before opening a PR: if `gh pr list --head night-crew/<issueKey>` finds one, reuse it.
+  - Polling the gate is always safe to repeat.
+- On startup, the run loads its state and logs `RESUMED run=<id> from step <n>/<m> (issue <key>, state <state>)`. Finished issues are never redone.
+- Tirion exit code **75** means the provider connection was lost. Treat it as "retry later with backoff", not as a failure. If usage limits are hit, the run should **pause and back off**, not crash.
+
+## 5. Run log format (`runs/`)
+- Each run gets its own folder, `runs/<ISO-timestamp>/`, containing `run.log` (readable by people), `events.jsonl` (machine-readable), and `morning-report.md`.
+- Each log line includes the ISO timestamp, agent name, issue key, state transition, and a short message.
+- Include a **heartbeat every 10 minutes** while waiting. This makes the 6-hour unattended span easy to verify.
+- **Never** edit or fake logs. Faked logs disqualify the entry.
+
+## 6. Long run, done honestly
+- A real night includes waiting: each SonarQube PR analysis takes minutes, and fixes run one after another.
+- After the queue is empty, the crew goes into **watch mode**. Every 30 minutes it checks main for new SonarQube issues and the open PRs' gates, until the `RUN_UNTIL` time, for example 07:00.
+- Guard the usage quota: set `MAX_FIXES_PER_NIGHT` (start with 10–15), pass `--max-model-requests` and `--timeout` on each Tirion call, and stop fixing when the budget is used up.
+
+## 7. Target repo
+- **Fork a small or medium MIT- or Apache-licensed JS/TS project** that has tests (`npm test` works) and a few dozen SonarQube code smells.
+- Import the fork into SonarQube Cloud under the same organization, `nk1044`, and set `TARGET_REPO` and `TARGET_SONAR_PROJECT_KEY` in `.env`.
+- **Day-1 smoke test:** open a small PR on the fork and confirm SonarQube Cloud analyzes it and reports a gate status for it (`api/qualitygates/project_status?projectKey=…&pullRequest=N`). The Free plan *should* analyze PRs on public repos. If it doesn't, the fallback is to gate on branch analysis.
+
+## 8. Config (`.env` additions)
+```
+TARGET_REPO=nk1044/<fork>
+TARGET_SONAR_PROJECT_KEY=nk1044_<fork>
+MAX_FIXES_PER_NIGHT=12
+RUN_UNTIL=07:00
+TIRION_MAX_MODEL_REQUESTS=25
+TIRION_TIMEOUT_SECONDS=900
+```
+
+## 9. Useful SonarQube Cloud APIs (Bearer `SONAR_TOKEN`)
+- `GET /api/issues/search?organization=nk1044&componentKeys=<key>&resolved=false&types=CODE_SMELL&rules=<csv>&ps=100`
+- `GET /api/rules/show?organization=nk1044&key=<ruleKey>`: the rule description to include in the Tirion prompt
+- `GET /api/project_pull_requests/list?project=<key>`: PR analysis status
+- `GET /api/qualitygates/project_status?projectKey=<key>&pullRequest=<n>`
+- `GET /api/issues/search?...&pullRequest=<n>`: confirms no new issues on the PR
+
+## 10. Timeline
+| Day | Goal |
+|---|---|
+| Dec 17 | Pick and fork the target repo, import it into SonarQube, run the PR smoke test. **Start screen-recording your Tirion sessions** for the demo |
+| Dec 18–19 | Tirion builds the Scout, Fixer, Gatekeeper and Reporter end to end on 1–2 issues |
+| Dec 20 | Run the pull-the-plug test (`kill -9` in every state), tune the quota limits, and get the nightshift repo's gate green |
+| **Dec 21 night** | **First full unattended run of 6+ hours** |
+| Dec 22 night | Backup run, in case the first one fails |
+| Dec 23 | Cut the demo video (3 minutes or less), finalize the README, submit before 11:59 PM IST |
+
+## 11. Demo script (3 minutes or less)
+1. 0:00–0:20: the problem. Tech-debt backlogs never get attention.
+2. 0:20–1:00: **Tirion building** Night Crew, with SonarQube checks (from your recordings).
+3. 1:00–1:50: the crew at work. Scout picks issues, Tirion fixes one, a PR opens.
+4. 1:50–2:20: **Pull the plug.** `kill -9` mid-fix, restart, and the log shows `RESUMED … from step n/m`.
+5. 2:20–2:50: the PR with the SonarQube gate **passed**, the Morning Report, and the 6-hour log.
+6. 2:50–3:00: wrap-up.

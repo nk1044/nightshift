@@ -1,4 +1,4 @@
-# Night Shift — <project name>
+# Night Crew: tech debt fixed while you sleep
 
 > Entry for the [Night Shift hackathon](https://www.wemakedevs.org/hackathons/nightshift) (WeMakeDevs × Sonar × Future AGI).
 > Built with **Tirion**, runs on **Omega**, gated by **SonarQube Cloud**.
@@ -38,7 +38,7 @@ _TODO: where and how the summary is delivered._
 ## AI tools used
 - **Tirion** (main coding agent)
 - **Omega** (agent runtime)
-- Claude Code: used only for project setup (hackathon notes in `hackathon-docs/`, `.gitignore`, `.env.example`, `LICENSE`, and this README skeleton)
+- Claude Code: used for project setup (hackathon notes in `hackathon-docs/`, `.gitignore`, `.env.example`, `LICENSE`, and this README skeleton), idea selection and the design plan (`hackathon-docs/09-project-plan.md`), and code review. All project code is written by Tirion.
 
 ## License
 MIT. See [LICENSE](LICENSE).
