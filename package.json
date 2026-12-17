@@ -8,10 +8,23 @@
   "engines": {
     "node": ">=22.18"
   },
-  "scripts": {},
+  "scripts": {
+    "lint": "eslint . && tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "test:coverage": "node --test --experimental-test-coverage \"test/**/*.test.ts\""
+  },
   "dependencies": {
     "@future-agi/omega-core": "1.4.2",
     "@future-agi/omega-memory": "1.4.2",
     "@future-agi/omega-sdk": "1.4.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "@types/node": "^22",
+    "eslint": "^9",
+    "eslint-plugin-jsx-a11y": "^6",
+    "eslint-plugin-sonarjs": "^4",
+    "typescript": "^5.8",
+    "typescript-eslint": "^8"
   }
 }
