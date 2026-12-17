@@ -90,24 +90,66 @@ export function normalizeIssue(raw: unknown): SonarIssue {
 
 const ENTITIES: Record<string, string> = { "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&nbsp;": " ", "&amp;": "&" };
 
+/** Removes `<...>` tags in a single linear pass (a `<` with no closing `>` is kept as text). */
+function stripTags(html: string): string {
+  let out = "";
+  let i = 0;
+  while (i < html.length) {
+    const open = html.indexOf("<", i);
+    if (open === -1) break;
+    const close = html.indexOf(">", open + 1);
+    if (close === -1) break;
+    out += html.slice(i, open);
+    i = close + 1;
+  }
+  return out + html.slice(i);
+}
+
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end--;
+  return value.slice(0, end);
+}
+
 /** Small HTML → text conversion for SonarQube rule descriptions. */
 export function htmlToText(html: string): string {
-  return html
+  const marked = html
     .replace(/<\s*(pre|code)[^>]*>/gi, (_m, tag: string) => (tag.toLowerCase() === "pre" ? "\n```\n" : "`"))
     .replace(/<\/\s*pre\s*>/gi, "\n```\n")
     .replace(/<\/\s*code\s*>/gi, "`")
     .replace(/<\s*li[^>]*>/gi, "\n- ")
     .replace(/<\s*h[1-6][^>]*>/gi, "\n\n## ")
-    .replace(/<\s*(br|\/p|\/h[1-6]|\/ul|\/ol)\s*\/?>/gi, "\n")
-    .replace(/<[^>]+>/g, "")
+    .replace(/<\s*(br|\/p|\/h[1-6]|\/ul|\/ol)\s*\/?>/gi, "\n");
+  return stripTags(marked)
     .replace(/&(?:lt|gt|quot|#39|nbsp|amp);/g, (e) => ENTITIES[e] ?? e)
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
 
+function totalOf(paging: Record<string, unknown>, body: Record<string, unknown>, fallback: number): number {
+  if (typeof paging["total"] === "number") return paging["total"];
+  if (typeof body["total"] === "number") return body["total"];
+  return fallback;
+}
+
+function buildIssueParams(options: SonarClientOptions, opts: SearchIssuesOptions): Record<string, string> {
+  const params: Record<string, string> = {
+    organization: options.organization,
+    componentKeys: options.projectKey,
+    ps: String(opts.pageSize ?? 100),
+  };
+  if (opts.issueKeys && opts.issueKeys.length > 0) params["issues"] = opts.issueKeys.join(",");
+  else params["resolved"] = "false";
+  if (opts.rules && opts.rules.length > 0) params["rules"] = opts.rules.join(",");
+  if (opts.types && opts.types.length > 0) params["types"] = opts.types.join(",");
+  if (opts.pullRequest !== undefined) params["pullRequest"] = String(opts.pullRequest);
+  if (opts.branch) params["branch"] = opts.branch;
+  return params;
+}
+
 export function createSonarClient(options: SonarClientOptions) {
   const doFetch = options.fetch ?? fetch;
-  const base = options.host.replace(/\/+$/, "");
+  const base = trimTrailingSlashes(options.host);
 
   async function getJson(path: string, params: Record<string, string>): Promise<Record<string, unknown>> {
     const url = `${base}${path}?${new URLSearchParams(params).toString()}`;
@@ -120,25 +162,15 @@ export function createSonarClient(options: SonarClientOptions) {
     }
     if (!res.ok) {
       const body = (await res.text().catch(() => "")).slice(0, 300);
-      throw new SonarApiError(`GET ${path} returned ${res.status}${body ? `: ${body}` : ""}`, res.status);
+      const suffix = body ? `: ${body}` : "";
+      throw new SonarApiError(`GET ${path} returned ${res.status}${suffix}`, res.status);
     }
     return asRecord(await res.json(), path);
   }
 
   /** All open issues on the target project (paginated), normalised. */
   async function searchIssues(opts: SearchIssuesOptions = {}): Promise<SonarIssue[]> {
-    const pageSize = opts.pageSize ?? 100;
-    const params: Record<string, string> = {
-      organization: options.organization,
-      componentKeys: options.projectKey,
-      ps: String(pageSize),
-    };
-    if (opts.issueKeys && opts.issueKeys.length > 0) params["issues"] = opts.issueKeys.join(",");
-    else params["resolved"] = "false";
-    if (opts.rules && opts.rules.length > 0) params["rules"] = opts.rules.join(",");
-    if (opts.types && opts.types.length > 0) params["types"] = opts.types.join(",");
-    if (opts.pullRequest !== undefined) params["pullRequest"] = String(opts.pullRequest);
-    if (opts.branch) params["branch"] = opts.branch;
+    const params = buildIssueParams(options, opts);
 
     const issues: SonarIssue[] = [];
     for (let page = 1; page <= MAX_PAGES; page++) {
@@ -147,7 +179,7 @@ export function createSonarClient(options: SonarClientOptions) {
       if (!Array.isArray(rawIssues)) throw new SonarApiError("/api/issues/search: missing issues array", 0);
       issues.push(...rawIssues.map(normalizeIssue));
       const paging = asRecord(body["paging"] ?? {}, "paging");
-      const total = typeof paging["total"] === "number" ? paging["total"] : (typeof body["total"] === "number" ? body["total"] : issues.length);
+      const total = totalOf(paging, body, issues.length);
       if (rawIssues.length === 0 || issues.length >= total) break;
     }
     return issues;

@@ -5,7 +5,7 @@
 // (default 2) in a FRESH session (scripts/tstep.sh learned that resuming a broken session keeps failing).
 // A provider drop is never reported as a failed fix: after the retries it is `provider_unavailable`.
 import { readFile, rm } from "node:fs/promises";
-import { type Exec } from "./exec.ts";
+import { type Exec, type ExecResult } from "./exec.ts";
 
 export const PROVIDER_DROP_MESSAGE = /Claude Code stopped before it answered/i;
 export const EXIT_PROVIDER_LOST = 75;
@@ -98,9 +98,14 @@ export interface FinalMessage {
 
 /** Parses the Fixer prompt's `FIXED: ...` / `SKIPPED: ...` final line. */
 export function parseFinalMessage(text: string | undefined): FinalMessage {
-  const m = /^\s*(FIXED|SKIPPED):\s*(.*)$/im.exec(text ?? "");
-  if (!m) return { kind: "unknown", summary: (text ?? "").trim().slice(0, 300) };
-  return { kind: m[1]?.toUpperCase() === "FIXED" ? "fixed" : "skipped", summary: (m[2] ?? "").trim() };
+  for (const line of (text ?? "").split("\n")) {
+    const trimmed = line.trimStart();
+    const upper = trimmed.toUpperCase();
+    for (const [prefix, kind] of [["FIXED:", "fixed"], ["SKIPPED:", "skipped"]] as const) {
+      if (upper.startsWith(prefix)) return { kind, summary: trimmed.slice(prefix.length).trim() };
+    }
+  }
+  return { kind: "unknown", summary: (text ?? "").trim().slice(0, 300) };
 }
 
 interface ResultFile {
@@ -151,19 +156,24 @@ export async function runTirion(options: TirionRunOptions): Promise<TirionResult
       return { ...base, status: "timeout", detail: `tirion timed out or was cancelled (exit ${exec.code})` };
     }
     const text = `${exec.stdout}\n${exec.stderr}\n${result.raw}`;
-    if (isProviderDrop(exec.code, text)) {
-      const reason = exec.code === EXIT_PROVIDER_LOST ? "exit 75 (provider connection lost)" : "Claude Code stopped before it answered";
-      if (attempts > maxRetries) {
-        return { ...base, status: "provider_unavailable", detail: `${reason}; gave up after ${attempts} attempts` };
-      }
-      const delayMs = backoffMs * 2 ** (attempts - 1);
-      await options.onRetry?.({ attempt: attempts, reason, delayMs });
-      await sleep(delayMs);
-      continue;
+    if (!isProviderDrop(exec.code, text)) {
+      return { ...base, status: "failed", detail: failureDetail(exec) };
     }
-    const tail = (exec.stderr || exec.stdout).trim().slice(-300);
-    return { ...base, status: "failed", detail: `tirion exited ${exec.code}${exec.code === 2 ? " (bad command)" : ""}${tail ? `: ${tail}` : ""}` };
+    const reason = exec.code === EXIT_PROVIDER_LOST ? "exit 75 (provider connection lost)" : "Claude Code stopped before it answered";
+    if (attempts > maxRetries) {
+      return { ...base, status: "provider_unavailable", detail: `${reason}; gave up after ${attempts} attempts` };
+    }
+    const delayMs = backoffMs * 2 ** (attempts - 1);
+    await options.onRetry?.({ attempt: attempts, reason, delayMs });
+    await sleep(delayMs);
   }
+}
+
+function failureDetail(exec: ExecResult): string {
+  const tail = (exec.stderr || exec.stdout).trim().slice(-300);
+  const hint = exec.code === 2 ? " (bad command)" : "";
+  const suffix = tail ? `: ${tail}` : "";
+  return `tirion exited ${exec.code}${hint}${suffix}`;
 }
 
 function pick(r: ResultFile): Pick<TirionResult, "outcomeStatus" | "finalText"> {

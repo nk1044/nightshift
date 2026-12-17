@@ -84,7 +84,9 @@ describe("parseEnv", () => {
   it("rejects non-numeric and fractional integers, bad URLs and http webhooks", () => {
     assert.match(configError(() => parseEnv({ ...GOOD_ENV, TIRION_TIMEOUT_SECONDS: "9x" })).message, /TIRION_TIMEOUT_SECONDS/);
     assert.match(configError(() => parseEnv({ ...GOOD_ENV, MAX_FILES_PER_FIX: "1.5" })).message, /MAX_FILES_PER_FIX/);
-    assert.match(configError(() => parseEnv({ ...GOOD_ENV, SONAR_HOST_URL: "ftp://x" })).message, /SONAR_HOST_URL/);
+    assert.match(configError(() => parseEnv({ ...GOOD_ENV, SONAR_HOST_URL: "sftp://x" })).message, /SONAR_HOST_URL/);
+    // The insecure URL is the input under test: the config must reject it.
+    // eslint-disable-next-line sonarjs/no-clear-text-protocols
     assert.match(configError(() => parseEnv({ ...GOOD_ENV, MORNING_REPORT_WEBHOOK_URL: "http://x" })).message, /WEBHOOK/);
   });
 });

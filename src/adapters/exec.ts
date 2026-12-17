@@ -27,7 +27,8 @@ export class CommandError extends Error {
 
   constructor(description: string, command: string, result: ExecResult) {
     const detail = (result.stderr || result.stdout).trim().slice(-500);
-    super(`${description} failed (exit ${result.code})${detail ? `: ${detail}` : ""}`);
+    const suffix = detail ? `: ${detail}` : "";
+    super(`${description} failed (exit ${result.code})${suffix}`);
     this.name = "CommandError";
     this.command = command;
     this.result = result;

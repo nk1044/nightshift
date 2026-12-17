@@ -56,11 +56,10 @@ export function decideGate(input: GateInput): GateDecision {
 
   const passed = reasons.length === 0;
   const confirmation = mappedRules.length > 0 ? "local" : "on_merge";
-  const labels = passed
-    ? [tier === "auto" ? LABEL_READY : LABEL_CAREFUL]
-    : tier === "auto"
-      ? [LABEL_GATE_FAILED]
-      : [LABEL_GATE_FAILED, LABEL_CAREFUL];
+  let labels: string[];
+  if (passed) labels = [tier === "auto" ? LABEL_READY : LABEL_CAREFUL];
+  else if (tier === "auto") labels = [LABEL_GATE_FAILED];
+  else labels = [LABEL_GATE_FAILED, LABEL_CAREFUL];
   if (passed && confirmation === "on_merge") {
     reasons.push("no local equivalent for this rule: will be confirmed by SonarQube on merge");
   }

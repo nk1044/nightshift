@@ -120,6 +120,29 @@ export function createVerifier(options: VerifierOptions) {
     };
   }
 
+  /** Installs (if needed) and runs one package's commands, appending to `steps`. */
+  async function verifyPackage(
+    dir: string,
+    plan: { commands: string[]; needsInstall: boolean },
+    steps: VerifyStep[],
+  ): Promise<{ ran: number; failure?: string }> {
+    if (plan.needsInstall) {
+      const failed = await install(dir);
+      if (failed) {
+        steps.push(failed);
+        return { ran: 0, failure: `dependency install failed in ${dir}` };
+      }
+    }
+    let ran = 0;
+    for (const command of plan.commands) {
+      const step = await run(command, dir);
+      steps.push(step);
+      ran++;
+      if (step.code !== 0) return { ran, failure: `'${command}' failed in ${dir} (exit ${step.code})` };
+    }
+    return { ran };
+  }
+
   /** `changedFiles` are repo-relative POSIX paths. */
   async function verify(changedFiles: readonly string[]): Promise<VerifyResult> {
     const files = changedFiles.filter((f) => !isDockerFile(f));
@@ -138,21 +161,9 @@ export function createVerifier(options: VerifierOptions) {
     for (const [dir, pkgFiles] of [...byPackage].sort(([a], [b]) => a.localeCompare(b))) {
       const plan = commandsFor(dir, pkgFiles);
       if (!plan) continue;
-      if (plan.needsInstall) {
-        const failed = await install(dir);
-        if (failed) {
-          steps.push(failed);
-          return { status: "failed", reason: `dependency install failed in ${dir}`, steps };
-        }
-      }
-      for (const command of plan.commands) {
-        const step = await run(command, dir);
-        steps.push(step);
-        ran++;
-        if (step.code !== 0) {
-          return { status: "failed", reason: `'${command}' failed in ${dir} (exit ${step.code})`, steps };
-        }
-      }
+      const outcome = await verifyPackage(dir, plan, steps);
+      ran += outcome.ran;
+      if (outcome.failure) return { status: "failed", reason: outcome.failure, steps };
     }
     if (ran === 0) return { status: "skipped", reason: "no verification command applies to the changed files", steps };
     return { status: "passed", reason: `${ran} verification command(s) passed`, steps };

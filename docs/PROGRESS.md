@@ -1,6 +1,6 @@
 # Progress
 
-## Step A: MVP core (done, with gaps below)
+## Step A: MVP core (complete)
 
 Plain TypeScript on Node 22 type stripping. No Omega wiring yet (step B).
 
@@ -23,14 +23,13 @@ Plain TypeScript on Node 22 type stripping. No Omega wiring yet (step B).
 
 ## Verified
 
+- Dev dependencies are installed.
 - `npm test` (`node --test "test/**/*.test.ts"`): 123 passed, 0 failed.
-- Typecheck with TypeScript 5.7 and `@types/node` 20: clean except `process.loadEnvFile`, which that old type package lacks (the pinned `@types/node@^22` has it).
+- `npm run lint` (`eslint . && tsc --noEmit`): clean. The 18 eslint-plugin-sonarjs errors (cognitive complexity, nested template literals, nested ternaries, super-linear regexes, clear-text protocols in test data) were fixed in code. `eslint.config.js` is unchanged and no rule is disabled globally. The one suppression is in `test/config.test.ts`, where the `http://` webhook URL is the input being rejected.
 
-## NOT verified (blocked: network is denied in this session)
+## NOT verified
 
-- `npm install` of the dev dependencies (`typescript`, `@types/node`, `eslint`, `@eslint/js`, `typescript-eslint`, `eslint-plugin-sonarjs`, `eslint-plugin-jsx-a11y`) was refused. They are declared in `package.json` but not installed. **Run `npm install` once**, then `npm run lint`.
-- `npm run lint` (`eslint . && tsc --noEmit`) has therefore never run. `erasableSyntaxOnly` needs TypeScript ≥ 5.8.
-- `config/eslint.gate.mjs` has never been executed against real ESLint. The `sonarjs.configs.recommended.rules` access and the plugin rule ids (`sonarjs/x-powered-by`, `sonarjs/super-linear-regex`, `sonarjs/no-clear-text-protocols`) must be checked against eslint-plugin-sonarjs v4 after install. Compare with the line-for-line results recorded in `config/local-gate.json`.
+- `config/eslint.gate.mjs` has not been checked against real ESLint output. The `sonarjs.configs.recommended.rules` access and the plugin rule ids (`sonarjs/x-powered-by`, `sonarjs/super-linear-regex`, `sonarjs/no-clear-text-protocols`) must be checked against eslint-plugin-sonarjs v4. Compare with the line-for-line results recorded in `config/local-gate.json`.
 - The `tirion`, `gh` and `git` adapters have only been tested against fakes, not the real CLIs.
 - The exact `--build-provider-profile` value is unsettled (`claude_code` vs `claude-plan`); it is optional via `TIRION_PROVIDER_PROFILE`.
 

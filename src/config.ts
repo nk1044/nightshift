@@ -8,10 +8,17 @@ export class ConfigError extends Error {
   readonly issues: string[];
 
   constructor(issues: string[]) {
-    super(`Invalid configuration:\n${issues.map((i) => `  - ${i}`).join("\n")}`);
+    const lines = issues.map((i) => `  - ${i}`).join("\n");
+    super(`Invalid configuration:\n${lines}`);
     this.name = "ConfigError";
     this.issues = issues;
   }
+}
+
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end--;
+  return value.slice(0, end);
 }
 
 export interface EnvConfig {
@@ -106,7 +113,7 @@ export function parseEnv(env: EnvSource): EnvConfig {
   const sonarOrganization = required("SONAR_ORGANIZATION");
   const targetSonarProjectKey = required("TARGET_SONAR_PROJECT_KEY");
 
-  const sonarHostUrl = (present(env, "SONAR_HOST_URL") ?? "https://sonarcloud.io").replace(/\/+$/, "");
+  const sonarHostUrl = trimTrailingSlashes(present(env, "SONAR_HOST_URL") ?? "https://sonarcloud.io");
   if (!/^https?:\/\//.test(sonarHostUrl)) errors.push(`SONAR_HOST_URL must start with http:// or https://`);
 
   const runUntilRaw = present(env, "RUN_UNTIL") ?? "07:00";

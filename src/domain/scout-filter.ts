@@ -43,15 +43,16 @@ function matchesRulePattern(ruleKey: string, pattern: string): boolean {
   return ruleKey === pattern;
 }
 
+const MINUTES_PER_UNIT: Record<string, number> = { d: 480, h: 60, min: 1 };
+
 /** SonarQube effort strings such as "5min", "1h", "1h30min", "2d" (a day is 8 hours) → minutes. */
 export function parseEffortMinutes(effort: string | undefined): number {
   if (!effort) return UNKNOWN_EFFORT;
   let total = 0;
   let matched = false;
-  for (const m of effort.matchAll(/(\d+)\s*(d|h|min)/g)) {
+  for (const m of effort.matchAll(/(\d{1,9}) ?(d|h|min)/g)) {
     matched = true;
-    const n = Number(m[1]);
-    total += m[2] === "d" ? n * 480 : m[2] === "h" ? n * 60 : n;
+    total += Number(m[1]) * MINUTES_PER_UNIT[m[2] ?? "min"]!;
   }
   return matched ? total : UNKNOWN_EFFORT;
 }
@@ -65,6 +66,18 @@ function compareCandidates(a: ScoutPick, b: ScoutPick): number {
   const byLine = (a.issue.line ?? 0) - (b.issue.line ?? 0);
   if (byLine !== 0) return byLine;
   return a.issue.key.localeCompare(b.issue.key);
+}
+
+function placeIssue(
+  issue: SonarIssue,
+  tiers: ScoutInput["tiers"],
+  prIssueKeys: ReadonlySet<string>,
+  out: { candidates: ScoutPick[]; reportOnly: SonarIssue[]; skipped: ScoutResult["skipped"] },
+): void {
+  const cls = classifyRule(issue.rule, tiers);
+  if (cls === "report-only") out.reportOnly.push(issue);
+  else if (prIssueKeys.has(issue.key)) out.skipped.push({ issue, reason: "existing_pr" });
+  else out.candidates.push({ issue, tier: cls });
 }
 
 export function scout(input: ScoutInput): ScoutResult {
@@ -96,10 +109,7 @@ export function scout(input: ScoutInput): ScoutResult {
     } else if (matchesAnyGlob(issue.filePath, tiers.skipPathPatterns)) {
       skipped.push({ issue, reason: "skip_path" });
     } else {
-      const cls = classifyRule(issue.rule, tiers);
-      if (cls === "report-only") reportOnly.push(issue);
-      else if (prIssueKeys.has(issue.key)) skipped.push({ issue, reason: "existing_pr" });
-      else candidates.push({ issue, tier: cls });
+      placeIssue(issue, tiers, prIssueKeys, { candidates, reportOnly, skipped });
     }
   }
 
